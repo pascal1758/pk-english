@@ -1,0 +1,31 @@
+PK English V17 — corrections UI
+================================
+
+1. WhatsApp
+   - Carte professionnelle (sobre, bordure, fond clair) uniquement sur l’accueil.
+   - Supprimée du profil et des outils.
+   - Bouton flottant « Groupe » conservé partout.
+
+2. Partage des résultats (jeux / défi)
+   - Le lien partagé n’est plus le lien statique de META.url.
+   - Il utilise le même lien dynamique que « Partager l’application » (appUrl).
+
+3. Outils
+   - « Autres outils » renommé « Bases de l’anglais ».
+   - Placée en 1re section de la page Outils.
+
+4. Bibliothèque
+   - Structure réorganisée en sections professionnelles :
+     Parcours structurés (Leçons bilingues, Guide 6 mois)
+     Pratique quotidienne (Leçons express, Prononciation figurée)
+
+5. Notifications
+   - Bannière « Active les rappels » retirée de la page d’accueil.
+   - La bannière d’installation de l’application est conservée.
+   - Les rappels restent configurables dans Profil > Notifications.
+
+6. Verbes (déjà en V16)
+   - Irréguliers : +154 formes (premium)
+   - Réguliers : +148 verbes (tous)
+
+Déploiement : remplacer les fichiers du site par ce ZIP (notamment community.js, v16.css, premium.js, v13.js, app.js, library.js, notifications.js, sw.js).

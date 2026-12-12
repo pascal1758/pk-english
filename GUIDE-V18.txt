@@ -1,0 +1,27 @@
+PK English V18 — Accès avant inscription & Premium bibliothèque
+================================================================
+
+1. Avant inscription / connexion
+   - Aucune section n’est accessible sans compte (bibliothèque, parcours,
+     jeux, outils, tests, mot du jour, etc.).
+   - Toute URL hors accueil / inscription / connexion / vérification
+     redirige vers #/signup.
+   - La barre de navigation bas est déjà masquée pour les invités.
+
+2. Bibliothèque — leçons Premium
+   Contenu gratuit (aperçu) :
+   - Leçons bilingues (c30) : leçons 1 à 10
+   - Guide 6 mois : introduction + mois 1
+   - Leçons express : leçons 1 et 2
+   - Prononciation figurée : reste entièrement gratuite
+
+   Le reste de chaque collection affiche un cadenas et renvoie vers
+   l’écran Premium. Après activation d’un code Premium valide, tous
+   les verrous bibliothèque sont levés (comme pour le parcours principal).
+
+3. Fichiers modifiés
+   - account-system.js (routeGuard)
+   - library.js (verrous par collection)
+   - v16.css (styles cadenas)
+
+Déploiement : remplacer les fichiers du site par ce ZIP, puis redéployer.

@@ -1,0 +1,52 @@
+PK ENGLISH — VERSION V16
+========================
+
+CE QUI CHANGE
+-------------
+1. BIBLIOTHÈQUE DE LEÇONS (#/library)
+   - Les PDF ont été retirés : il ne reste que les leçons interactives, lisibles par tout le monde.
+       Leçons bilingues            -> #/c30      99 leçons, 1 564 phrases, audio, quiz par leçon
+       Guide en 6 mois             -> #/guide6   36 sections : tableaux avec prononciation, dialogues, erreurs typiques, tests
+       Leçons express (5 min/jour) -> #/express5 7 leçons
+       Prononciation figurée       -> #/prononce 810 entrées (extraites par OCR : à relire)
+   - Le contenu alimente aussi : le dictionnaire (+452 entrées), le jeu « Construire la phrase » (+1 178 phrases),
+     les questions d'entraînement (vocabulaire, écoute, dictée, ordre des mots, erreurs des francophones).
+
+2. GROUPE WHATSAPP VISIBLE
+   - Grande carte verte sur l'accueil, le profil, les outils et la bibliothèque + bouton flottant « Groupe ».
+   - IMPORTANT : colle le lien d'invitation du groupe dans v13-config.js (whatsappGroupUrl).
+     Tant qu'il est vide, le bouton ouvre ton WhatsApp personnel avec le message « Je veux rejoindre le groupe ».
+
+3. VERBES
+   - Réguliers : +108 verbes (de 50 à 158), visibles pour tous.
+   - Irréguliers : jusqu'à 154 formes ajoutées à la liste Premium ; celles qui existent déjà sont ignorées automatiquement.
+     Le nombre exact s'affiche dans Outils > Verbes irréguliers une fois le Premium activé (la liste gratuite reste à 22).
+
+4. COMPTES : NOM, WHATSAPP, E-MAIL DANS LA BASE
+   - Exécuter SUPABASE-MIGRATION-V16.sql (Supabase > SQL Editor). Il recrée le déclencheur d'inscription,
+     rattrape tous les comptes existants, ajoute la colonne e-mail et crée la vue pk_admin_users
+     (Table Editor > Views) pour voir : date, nom, WhatsApp, e-mail, pays, niveau, Premium, photo.
+   - L'appli complète aussi le profil à chaque connexion si des champs manquent.
+
+5. PHOTO DE PROFIL EN BASE
+   - La photo est recadrée, compressée (320 px) et enregistrée dans profiles.avatar_data.
+     Le stockage pk-avatars reste utilisé s'il existe, mais n'est plus obligatoire : une panne du stockage
+     n'empêche plus l'enregistrement du profil.
+
+6. ENTRAÎNEMENT PAR COMPÉTENCES
+   - 10 compétences x 3 niveaux, 12 à 20 questions par session (avant : environ 10), tirage aléatoire, explications.
+   - Banques rédigées : grammaire 91, prépositions 48, pronoms 45, 6 textes de lecture, plus contenu des livres.
+   - Pack Examens : +184 questions BEPC/BAC avec explications.
+
+7. DÉFI DU JOUR REFAIT (#/daily)
+   - 10 questions en 4 étapes (vocabulaire, grammaire/verbes, écoute, ordre des mots), 3 niveaux au choix,
+     même défi pour tous le même jour, série, calendrier de 7 jours, historique de 14 jours, phrase du jour, XP bonus.
+
+DÉPLOIEMENT
+-----------
+Remplace les fichiers du site par ceux de ce ZIP, exécute le SQL V16,
+puis renseigne whatsappGroupUrl. Le service worker passe en pk-english-v24-lecons : les anciens caches se purgent seuls.
+
+LIMITES CONNUES
+---------------
+- « Je me débrouille en anglais » est un scan : la reconnaissance de texte contient des erreurs ; seules 77 entrées ont une traduction vérifiée.

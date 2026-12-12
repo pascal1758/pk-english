@@ -1,0 +1,55 @@
+/* PK English V16 — verbes supplémentaires (irréguliers et réguliers)
+   Les listes sont fusionnées sans doublon avec celles déjà présentes (gratuites et premium). */
+(function(){
+"use strict";
+var P=window.PK;if(!P||!P.X)return;
+var X=P.X;
+var IRR=("arise|arose|arisen|survenir, se lever;awake|awoke|awoken|se réveiller;bear|bore|borne|supporter, porter;beat|beat|beaten|battre;bend|bent|bent|plier;bet|bet|bet|parier;bid|bid|bid|enchérir, offrir un prix;bind|bound|bound|lier, attacher;bite|bit|bitten|mordre;bleed|bled|bled|saigner;blow|blew|blown|souffler;break|broke|broken|casser;breed|bred|bred|élever (animaux);bring|brought|brought|apporter;broadcast|broadcast|broadcast|diffuser;build|built|built|construire;burn|burnt-burned|burnt-burned|brûler;burst|burst|burst|éclater;buy|bought|bought|acheter;cast|cast|cast|jeter, distribuer (rôles);catch|caught|caught|attraper;choose|chose|chosen|choisir;cling|clung|clung|s'accrocher;come|came|come|venir;cost|cost|cost|coûter;creep|crept|crept|ramper;deal|dealt|dealt|traiter, distribuer;dig|dug|dug|creuser;draw|drew|drawn|dessiner, tirer;dream|dreamt-dreamed|dreamt-dreamed|rêver;drive|drove|driven|conduire;eat|ate|eaten|manger;fall|fell|fallen|tomber;feed|fed|fed|nourrir;feel|felt|felt|ressentir;fight|fought|fought|se battre;find|found|found|trouver;flee|fled|fled|fuir;fling|flung|flung|lancer avec force;fly|flew|flown|voler (dans les airs);forbid|forbade|forbidden|interdire;forecast|forecast|forecast|prévoir (météo);foresee|foresaw|foreseen|prévoir, anticiper;forget|forgot|forgotten|oublier;forgive|forgave|forgiven|pardonner;freeze|froze|frozen|geler;get|got|got-gotten|obtenir, devenir;grind|ground|ground|moudre;grow|grew|grown|grandir, cultiver;hang|hung|hung|suspendre;hear|heard|heard|entendre;hide|hid|hidden|cacher;hit|hit|hit|frapper;hold|held|held|tenir;hurt|hurt|hurt|blesser, faire mal;keep|kept|kept|garder;kneel|knelt|knelt|s'agenouiller;knit|knit|knit|tricoter;lay|laid|laid|poser, pondre;lead|led|led|mener, diriger;lean|leant-leaned|leant-leaned|s'appuyer;leap|leapt-leaped|leapt-leaped|bondir;learn|learnt-learned|learnt-learned|apprendre;lend|lent|lent|prêter;let|let|let|laisser, permettre;lie|lay|lain|être allongé;light|lit|lit|allumer;lose|lost|lost|perdre;mean|meant|meant|signifier, vouloir dire;meet|met|met|rencontrer;mislead|misled|misled|induire en erreur;mistake|mistook|mistaken|se tromper de;misunderstand|misunderstood|misunderstood|mal comprendre;outdo|outdid|outdone|surpasser;overcome|overcame|overcome|surmonter;overdo|overdid|overdone|exagérer;overtake|overtook|overtaken|dépasser (véhicule);oversee|oversaw|overseen|superviser;overthrow|overthrew|overthrown|renverser;pay|paid|paid|payer;prove|proved|proven|prouver;quit|quit|quit|quitter, arrêter;read|read|read|lire;rebuild|rebuilt|rebuilt|reconstruire;redo|redid|redone|refaire;retell|retold|retold|raconter à nouveau;rewrite|rewrote|rewritten|réécrire;rid|rid|rid|débarrasser;ride|rode|ridden|monter (cheval, vélo);ring|rang|rung|sonner;rise|rose|risen|se lever, monter;saw|sawed|sawn|scier;seek|sought|sought|chercher, rechercher;sell|sold|sold|vendre;send|sent|sent|envoyer;set|set|set|fixer, poser;sew|sewed|sewn|coudre;shake|shook|shaken|secouer;shave|shaved|shaven|raser;shed|shed|shed|répandre, perdre (feuilles);shine|shone|shone|briller;shoot|shot|shot|tirer (arme), filmer;show|showed|shown|montrer;shrink|shrank|shrunk|rétrécir;shut|shut|shut|fermer;sing|sang|sung|chanter;sink|sank|sunk|couler;sit|sat|sat|s'asseoir;slay|slew|slain|tuer;sleep|slept|slept|dormir;slide|slid|slid|glisser;sling|slung|slung|lancer;smell|smelt-smelled|smelt-smelled|sentir (odeur);sow|sowed|sown|semer;speed|sped|sped|aller vite;spell|spelt-spelled|spelt-spelled|épeler;spend|spent|spent|dépenser, passer (temps);spill|spilt-spilled|spilt-spilled|renverser (liquide);spin|spun|spun|faire tourner;spit|spat|spat|cracher;split|split|split|fendre, diviser;spoil|spoilt-spoiled|spoilt-spoiled|gâter;spread|spread|spread|étaler, se répandre;spring|sprang|sprung|jaillir, bondir;stand|stood|stood|se tenir debout;steal|stole|stolen|voler (dérober);stick|stuck|stuck|coller, rester collé;sting|stung|stung|piquer;stink|stank|stunk|puer;stride|strode|stridden|marcher à grands pas;strike|struck|struck|frapper, grever;string|strung|strung|enfiler;strive|strove|striven|s'efforcer;swear|swore|sworn|jurer;sweep|swept|swept|balayer;swell|swelled|swollen|gonfler;swim|swam|swum|nager;swing|swung|swung|se balancer;tear|tore|torn|déchirer;thrust|thrust|thrust|enfoncer, pousser;tread|trod|trodden|marcher sur;undergo|underwent|undergone|subir;undertake|undertook|undertaken|entreprendre;undo|undid|undone|défaire;uphold|upheld|upheld|soutenir;upset|upset|upset|contrarier, bouleverser;weave|wove|woven|tisser;weep|wept|wept|pleurer;wet|wet|wet|mouiller;wind|wound|wound|enrouler, remonter;withdraw|withdrew|withdrawn|retirer, se retirer;withhold|withheld|withheld|retenir, refuser;withstand|withstood|withstood|résister à;wring|wrung|wrung|essorer, tordre").split(";").map(function(s){var a=s.split("|");return {b:a[0],p:a[1],pp:a[2],fr:a[3]}});
+var REG=("accept|accepted|accepter;add|added|ajouter;admire|admired|admirer;allow|allowed|permettre, autoriser;announce|announced|annoncer;answer|answered|répondre;appear|appeared|apparaître;apply|applied|postuler, appliquer;arrange|arranged|organiser, arranger;arrive|arrived|arriver;ask|asked|demander;attack|attacked|attaquer;attend|attended|assister à;bake|baked|cuire au four;beg|begged|supplier, mendier;believe|believed|croire;belong|belonged|appartenir;borrow|borrowed|emprunter;boil|boiled|bouillir, faire bouillir;call|called|appeler;carry|carried|porter, transporter;change|changed|changer;chat|chatted|bavarder;check|checked|vérifier;cheer|cheered|applaudir, encourager;clean|cleaned|nettoyer;clear|cleared|dégager, éclaircir;climb|climbed|grimper;close|closed|fermer;collect|collected|collectionner, rassembler;compare|compared|comparer;complain|complained|se plaindre;continue|continued|continuer;cook|cooked|cuisiner;copy|copied|copier;count|counted|compter;cover|covered|couvrir;cross|crossed|traverser;cry|cried|pleurer, crier;dance|danced|danser;decide|decided|décider;deliver|delivered|livrer;depend|depended|dépendre;describe|described|décrire;destroy|destroyed|détruire;develop|developed|développer;die|died|mourir;discover|discovered|découvrir;discuss|discussed|discuter de;divide|divided|diviser;drop|dropped|laisser tomber;dry|dried|sécher;earn|earned|gagner (argent);enjoy|enjoyed|apprécier, profiter;enter|entered|entrer;escape|escaped|s'échapper;excuse|excused|excuser;exercise|exercised|s'exercer, faire du sport;expect|expected|s'attendre à;explain|explained|expliquer;fail|failed|échouer;fill|filled|remplir;finish|finished|finir;fix|fixed|réparer, fixer;follow|followed|suivre;gather|gathered|rassembler;guess|guessed|deviner;happen|happened|se produire, arriver;hate|hated|détester;help|helped|aider;hope|hoped|espérer;hurry|hurried|se dépêcher;imagine|imagined|imaginer;improve|improved|améliorer;include|included|inclure;invite|invited|inviter;join|joined|rejoindre;jump|jumped|sauter;kick|kicked|donner un coup de pied;kill|killed|tuer;kiss|kissed|embrasser;knock|knocked|frapper à la porte;laugh|laughed|rire;listen|listened|écouter;look|looked|regarder;marry|married|épouser;matter|mattered|importer;measure|measured|mesurer;mention|mentioned|mentionner;miss|missed|manquer, rater;move|moved|déménager, bouger;need|needed|avoir besoin de;notice|noticed|remarquer;obey|obeyed|obéir;offer|offered|offrir, proposer;order|ordered|commander;paint|painted|peindre;park|parked|garer;pass|passed|passer, réussir;permit|permitted|permettre;pick|picked|cueillir, choisir;plan|planned|planifier;plant|planted|planter;pray|prayed|prier;prefer|preferred|préférer;prepare|prepared|préparer;print|printed|imprimer;promise|promised|promettre;protect|protected|protéger;pull|pulled|tirer;push|pushed|pousser;rain|rained|pleuvoir;receive|received|recevoir;remember|remembered|se souvenir de;repair|repaired|réparer;repeat|repeated|répéter;reply|replied|répondre;request|requested|demander (officiellement);rest|rested|se reposer;return|returned|retourner, rentrer;save|saved|économiser, sauver;search|searched|chercher;serve|served|servir;shout|shouted|crier;smile|smiled|sourire;snow|snowed|neiger;start|started|commencer;stay|stayed|rester;stop|stopped|arrêter;suggest|suggested|suggérer;surprise|surprised|surprendre;talk|talked|parler;taste|tasted|goûter;thank|thanked|remercier;touch|touched|toucher;travel|travelled|voyager;try|tried|essayer;turn|turned|tourner;type|typed|taper (au clavier);use|used|utiliser;visit|visited|visiter;wait|waited|attendre;walk|walked|marcher;wash|washed|laver;watch|watched|regarder, surveiller;wish|wished|souhaiter;wonder|wondered|se demander;worry|worried|s'inquiéter").split(";").map(function(s){var a=s.split("|");return {b:a[0],p:a[1],fr:a[2]}});
+function merge(list,extra){var seen={};list.forEach(function(v){seen[String(v.b).toLowerCase()]=1});var added=0;extra.forEach(function(v){var k=String(v.b).toLowerCase();if(!seen[k]){seen[k]=1;list.push(v);added++}});list.sort(function(a,b){return a.b<b.b?-1:a.b>b.b?1:0});return added}
+/* Réguliers : ajoutés pour tous */
+var regBefore=X.reg.length;merge(X.reg,REG);P.regExtraCount=X.reg.length-regBefore;
+/* Irréguliers : fusion IMMÉDIATE dans la liste actuelle (gratuit + premium)
+   + interception de toute réassignation (chargement premium) pour re-fusionner. */
+var irrBefore=X.irr.length;
+merge(X.irr,IRR);
+P.irrExtraCount=X.irr.length-irrBefore;
+P.irrExtra=IRR;
+/* Intercepter les futures assignations X.irr = … (ex. openBlob premium) */
+var irrCur=X.irr;
+try{
+  Object.defineProperty(X,"irr",{
+    configurable:true,enumerable:true,
+    get:function(){return irrCur},
+    set:function(v){
+      irrCur=Array.isArray(v)?v.slice():[];
+      var n0=irrCur.length;
+      merge(irrCur,IRR);
+      P.irrExtraCount=irrCur.length-n0;
+    }
+  });
+}catch(e){/* si non configurable, la fusion immédiate suffit */}
+/* Re-fusionner après chargement premium (openBlob est async) */
+function remergeIrr(){try{if(X&&X.irr)merge(X.irr,IRR)}catch(e){}}
+if(typeof document!=="undefined"){
+  document.addEventListener("DOMContentLoaded",remergeIrr);
+  window.addEventListener("hashchange",function(){if((location.hash||"").indexOf("tool/irr")>=0)remergeIrr()});
+}
+/* Si premium.js a déjà exposé une promesse d’init, on s’y accroche aussi */
+setTimeout(remergeIrr,800);
+setTimeout(remergeIrr,2500);
+/* Textes d’incitation : plus de « 81 » */
+var R=P.R;
+if(R&&R.tool){
+  var oldTool=R.tool;
+  R.tool=function(k){
+    var h=oldTool.apply(this,arguments);
+    if(typeof h==="string"&&k==="irr"){
+      h=h.replace(/Les 81 verbes irréguliers avec le premium/g,"Plus de 150 verbes irréguliers");
+      h=h.replace(/Version gratuite : 22 verbes/g,"Liste enrichie : "+X.irr.length+" verbes");
+      h=h.replace(/Plus de 150 verbes irréguliers avec le premium/g,"Plus de 150 verbes irréguliers");
+    }
+    return h;
+  };
+}
+})();

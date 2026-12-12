@@ -1,0 +1,65 @@
+PK ENGLISH V10 — GUIDE DES NOUVELLES FONCTIONNALITÉS
+====================================================
+
+IMPORTANT
+---------
+Cette version est une évolution du projet PK English V9 existant. Elle conserve
+les 144 leçons, les outils, les évaluations, les examens, la progression Supabase,
+le système de certification et la compatibilité Vercel.
+
+1. PROFIL APPRENANT
+-------------------
+Ouvrir l’onglet Profil. Chaque utilisateur connecté peut renseigner :
+- photo de profil (JPG, PNG ou WebP, 2 Mo maximum) ;
+- nom complet et nom d’utilisateur ;
+- biographie ;
+- pays et ville ;
+- objectif d’apprentissage ;
+- niveau actuel A1 à C2 ;
+- numéro WhatsApp.
+Les informations sont enregistrées dans la ligne de l’utilisateur de la table
+public.profiles. La photo est téléversée dans le bucket Supabase Storage pk-avatars.
+Le nom d’utilisateur est unique, sans distinction de majuscules/minuscules.
+
+2. MIGRATION SUPABASE À EXÉCUTER
+--------------------------------
+Dans Supabase > SQL Editor > New query, exécuter le fichier :
+SUPABASE-PROFILE-V10.sql
+Cette migration ajoute uniquement les nouvelles colonnes et les règles Storage.
+Elle ne supprime aucune table et ne remplace pas la configuration existante.
+Ne pas réexécuter le script initial SUPABASE-SETUP.sql pour cette mise à jour.
+
+3. JEU « CONSTRUIS TA PHRASE »
+------------------------------
+Depuis l’accueil, appuyer sur le bloc « Jeu : construis tes phrases ».
+Le jeu contient 164 phrases originales en français et leur équivalent anglais.
+Les phrases sont réparties en A1, A2, B1 et B2.
+L’apprenant choisit les mots anglais dans le bon ordre, peut annuler ou recommencer,
+puis vérifie sa réponse. Une première réussite rapporte 5 XP. Les réussites et les
+points sont intégrés à l’état de progression synchronisé avec Supabase.
+
+4. GUIDE D’UTILISATION
+----------------------
+Depuis l’accueil, appuyer sur « Guide d’utilisation » pour consulter :
+- la création du compte et du profil ;
+- le test de niveau ;
+- l’ordre recommandé pour suivre les 144 leçons ;
+- l’utilisation des outils et du jeu ;
+- les évaluations et examens ;
+- les conditions pour générer le certificat PK English ;
+- les conseils de travail et de révision.
+
+5. CONDITIONS DU CERTIFICAT
+---------------------------
+Les conditions existantes sont conservées : terminer les 144 leçons et réussir
+l’examen final avec au moins 65 %. Le certificat est une attestation interne PK English,
+avec numéro unique et QR code de vérification. Il ne s’agit pas d’un diplôme officiel
+ni d’une certification CECRL délivrée par un organisme accrédité.
+
+6. DÉPLOIEMENT
+--------------
+Remplacer les fichiers du projet Vercel par le contenu du dossier pk-english-app,
+en conservant les fichiers existants et le dossier img. Vérifier que le fichier
+supabase-config.js contient toujours les clés publiques déjà utilisées dans le projet.
+Ne jamais publier une clé service_role. Après déploiement, actualiser l’application
+pour charger le nouveau cache PWA.

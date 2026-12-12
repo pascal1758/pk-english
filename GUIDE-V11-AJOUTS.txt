@@ -1,0 +1,32 @@
+PK ENGLISH V11 — GUIDE DES NOUVEAUTÉS
+
+1. NAVIGATION
+La barre de navigation est désormais en bas sur téléphone et ordinateur : Accueil, Parcours, Jeux, Tests et Profil.
+
+2. ACCÈS AUX LEÇONS
+Le premier mois (24 leçons / semaines 1 à 4) est accessible. Les semaines et leçons suivantes sont verrouillées.
+
+3. READING & WRITING
+Les trois premières séances sont accessibles. À partir de la quatrième, les séances affichent un cadenas et sont verrouillées.
+
+4. JEUX
+- Word Scramble : remettre les lettres dans l’ordre.
+- Sentence Builder : construire une phrase anglaise depuis le français (jeu existant conservé).
+- Guess the Word : retrouver un mot à partir de sa signification.
+- Listening Challenge : écouter un mot puis choisir sa traduction.
+- Real-Life Conversation : choisir une réponse naturelle dans une situation courante.
+Les jeux se débloquent selon la progression : 0, 12, 24 ou 36 leçons selon le jeu. Les réussites donnent des XP.
+
+5. CERTIFICAT
+Le seuil d’accès à l’évaluation finale est de 60 % des 144 leçons, soit 87 leçons. L’évaluation doit être réussie avec au moins 65 %. Dans Profil > Mon certificat, l’apprenant est dirigé vers l’évaluation dès que le seuil de 87 leçons est atteint. Après réussite, il peut générer son certificat.
+
+IMPORTANT — SUPABASE
+Si le projet avait déjà été configuré avec le script SQL V9/V10, exécuter une seule fois SUPABASE-MIGRATION-V11.sql dans Supabase > SQL Editor. Ce script met à jour la fonction sécurisée de délivrance du certificat sans supprimer les tables ni les données.
+
+6. NOTIFICATIONS
+Dans Profil > Paramètres, autoriser les notifications, enregistrer les horaires et envoyer une notification de test. Les rappels programmés fonctionnent lorsque l’application ou sa page reste active. Pour des notifications garanties lorsque l’application est complètement fermée, il faut ajouter un service Push serveur (Edge Function/cron + clés VAPID).
+
+7. DÉPLOIEMENT
+Remplacer les fichiers du projet par ceux de ce ZIP, pousser les modifications sur GitHub puis laisser Vercel redéployer. La version du cache PWA a été incrémentée pour forcer la mise à jour.
+
+Le certificat PK English reste une attestation interne à la plateforme ; il ne remplace pas un diplôme officiel ou une certification externe accréditée.

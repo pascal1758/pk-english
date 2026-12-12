@@ -1,0 +1,11 @@
+PK ENGLISH V13 — INSTALLATION ET CONFIGURATION
+
+1) Remplacer les fichiers du projet par le contenu de ce ZIP, puis pousser sur GitHub/Vercel.
+2) Supabase : exécuter SUPABASE-MIGRATION-V13.sql une seule fois.
+3) Codes Premium personnels : le paiement reste traité manuellement via WhatsApp dans cette version. Après paiement confirmé de 2 000 F CFA, préparer un code de licence et enregistrer son empreinte dans pk_premium_activation_codes (voir le commentaire INSERT dans le SQL). Un code activé est lié au compte Supabase et ne peut plus être utilisé par un autre compte. L'ancien système de clés chiffrées reste nécessaire : le code distribué doit aussi correspondre à une clé/slot existant dans premium.js.
+4) PostHog : ouvrir v13-config.js et coller la Project API Key publique phc_... dans posthogKey. L'hôte US est https://us.i.posthog.com. Aucun email ni nom n'est envoyé; autocapture et enregistrement de session sont désactivés.
+5) WhatsApp : coller le lien d'invitation du groupe dans whatsappGroupUrl dans v13-config.js.
+6) PWA : déployer obligatoirement sur HTTPS. Vérifier que /manifest.json et /sw.js répondent sans erreur. Après déploiement, fermer l'ancienne application installée, ouvrir le site dans Chrome, actualiser puis installer à nouveau si l'ancienne version reste en cache.
+7) Notifications : l'autorisation et les notifications de test fonctionnent dans le navigateur compatible. Les rappels horaires locaux fonctionnent lorsque la page/l'application reste active. Pour une livraison même application fermée, ajouter un service Push côté serveur (VAPID + endpoint + tâche planifiée); le navigateur ne peut pas garantir des rappels exacts lorsque le processus est arrêté.
+
+IMPORTANT : ne jamais mettre une clé secrète PostHog, une clé service_role Supabase ou un mot de passe dans le frontend. Seule la Project API Key PostHog publique est prévue ici.

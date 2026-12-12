@@ -1,0 +1,63 @@
+PK ENGLISH — Application à mettre en ligne (Vercel, Netlify...)
+
+MISE EN LIGNE : remplace tous les fichiers de ton projet par ceux de ce dossier, puis redéploie.
+Ouvre l'application avec le lien sans /index.html (exemple : https://pk-english.vercel.app).
+Après la mise à jour, demande aux utilisateurs de recharger la page une ou deux fois.
+
+CE DOSSIER EST PUBLIC. Il ne contient AUCUN code d'activation.
+- data.js : contenu gratuit (leçons 1 à 48, tests niveau Débutant, outils gratuits)
+- prem.js : contenu premium CHIFFRÉ (illisible sans code)
+- premium.js, extra.js, ref.js, app.js : le fonctionnement de l'application
+
+PARTIE PAYANTE : voir le dossier PRIVÉ (générateur de codes). Ne le mets jamais ici.
+
+
+MISE A JOUR PK ENGLISH — VERSION UI/UX ET EVALUATIONS
+- Interface : palette sobre, mode clair/sombre, accentuation unifiée, affichage responsive.
+- Expressions : 399 expressions anglaises avec traduction française, filtres et lecture audio.
+- Dictionnaire étendu : environ 9 850 mots et expressions sélectionnés. Au premier accès, une connexion Internet est nécessaire pour charger les données anglaises/françaises. Le dictionnaire est ensuite conservé dans IndexedDB pour les utilisations hors connexion sur cet appareil.
+- Source du dictionnaire : Multilingualism, à partir des données Wiktionary. Données sous licence CC BY-SA 4.0. Certaines traductions sont signalées comme automatiques. Voir https://github.com/MethodoxTech/Multilingualism
+- Evaluations : ajout d'un test d'écoute (documents lus par la synthèse vocale du navigateur) et de trois sujets d'expression écrite avec grille d'auto-évaluation. La rédaction n'est pas corrigée automatiquement.
+- Personnalisation : disposition en grille/liste, densité, taille du texte, couleur d'accentuation, enregistrement local des préférences.
+
+Après déploiement, la nouvelle version du service worker vide l'ancien cache. Les données du dictionnaire sont mises en cache séparément dans IndexedDB.
+
+
+MISE A JOUR — VERSION PROFESSIONNELLE ET PACK EXAMENS RENFORCÉ
+- Accueil repensé : progression, reprise du cours, statistiques et accès rapides aux outils.
+- Design : palette sobre et cohérente, surfaces simples, bordures discrètes, meilleure hiérarchie typographique et mode sombre.
+- Paramètres dédiés : thème système/clair/sombre, couleur d’accent, taille du texte, densité, disposition des outils en grille/liste et position de navigation.
+- Sauvegarde : export et import locaux de la progression (JSON). Les préférences et brouillons restent sur l’appareil.
+- Pack Examens : banque originale de 61 questions de grammaire, vocabulaire, transformations et correction d’erreurs, réparties BEPC/BAC ; 6 textes de compréhension avec 24 questions ; 6 sujets d’expression écrite avec plan, grille de critères et exemple de réponse.
+- Examens blancs : épreuve BEPC de 30 questions et épreuve BAC de 40 questions, avec correction explicative, note sur 20 et historique local des résultats.
+- Les sujets du Pack Examens sont des exercices originaux d’entraînement et ne sont pas présentés comme des annales officielles. Vérifier les programmes et consignes auprès de l’établissement.
+- Limite pédagogique : l’expression écrite est accompagnée d’une grille d’autoévaluation ; aucune correction automatique ou note certifiée n’est produite.
+- Nouveau fichier pk-pro.js : personnalisation, tableau de bord et Pack Examens renforcé.
+
+
+MISE A JOUR — VERSION 4 : EXPÉRIENCE D’APPRENTISSAGE PLUS ABOUTIE
+- Accueil réorganisé autour de la reprise du parcours, des indicateurs réels et des activités prioritaires.
+- Identité visuelle harmonisée : fond neutre, accent vert pétrole unique, typographie et composants cohérents, mode sombre conservé.
+- Test de positionnement original de 28 questions progressives, estimation indicative A1 à C1, explications et historique local.
+- Révision espacée : cartes issues du vocabulaire et des expressions des leçons, avec programmation selon la difficulté déclarée.
+- Atelier de prononciation : synthèse vocale, reconnaissance vocale si le navigateur le permet, et enregistrement audio local facultatif.
+- Calendrier des jours actifs et tableau de bord statistique fondés sur les données réellement enregistrées. Le temps d’étude n’est pas inventé.
+- Accessibilité : contraste renforcé et réduction des animations.
+- Export/import de sauvegarde étendu aux activités et résultats du nouveau test de positionnement.
+- Nouveau fichier pk-enterprise.js chargé après les modules existants.
+LIMITES : le positionnement est une estimation pédagogique et non une certification CECRL. La reconnaissance vocale dépend du navigateur et du service vocal du système. La comparaison de transcription est approximative et ne mesure pas scientifiquement la prononciation. Les enregistrements audio restent dans la page et ne sont pas envoyés à un serveur.
+
+
+MISE À JOUR V6 — RENFORCEMENT DES OUTILS
+
+Cette version conserve les modules et les données de la version précédente.
+Améliorations :
+- Correction de 13 traductions françaises dans la bibliothèque des 399 expressions.
+- Ajout d’un filtre Favoris au dictionnaire et de la possibilité d’enregistrer/retirer un mot des favoris.
+- Les favoris du dictionnaire restent enregistrés sur l’appareil avec les autres données locales.
+- Ajout d’un récapitulatif des meilleurs résultats par compétence dans Mon bilan, lorsque des résultats existent.
+- Mise à jour du cache du service worker pour prendre en compte les nouveaux fichiers.
+
+À SAVOIR : le dictionnaire étendu télécharge ses données lors de la première utilisation avec une connexion Internet, puis les met en cache sur l’appareil. Les notifications programmées de cette version fonctionnent lorsque l’application ou sa page reste active. Les notifications garanties lorsque l’application est fermée nécessitent un service Push côté serveur.
+
+Déploiement : remplacer les anciens fichiers du projet par le contenu de ce ZIP, puis redéployer le dossier sur Vercel. Après déploiement, fermer puis rouvrir l’application installée afin que le nouveau cache soit activé.

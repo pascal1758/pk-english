@@ -1,0 +1,237 @@
+PK ENGLISH V10 — GUIDE D’INSTALLATION SUPABASE ET VERCEL
+======================================================
+
+CE QUI A CHANGE
+---------------
+Cette version repart de PK-English-V8-Examens-Evaluations. Elle conserve les cours,
+les outils, les 144 leçons, les évaluations, les examens et les fonctionnalités V8.
+Elle ajoute :
+- un profil apprenant modifiable : photo, nom, pseudo, biographie, pays, ville, objectif et niveau ;
+- un jeu interactif de construction de phrases avec 164 phrases classées A1, A2, B1 et B2 ;
+- un guide d’utilisation accessible depuis l’accueil ;
+- un accueil public consultable sans compte ;
+- inscription : nom complet, e-mail, WhatsApp et mot de passe ;
+- connexion par e-mail et mot de passe ;
+- sauvegarde/synchronisation de la progression avec Supabase ;
+- espace profil et déconnexion ;
+- certificat final enregistré dans Supabase ;
+- numéro unique et QR code de vérification publique ;
+- impression au format PDF depuis le navigateur ;
+- niveaux A1 à C2.
+
+IMPORTANT : le certificat PK English est une attestation interne de fin de parcours.
+Le niveau est une estimation pédagogique calculée à partir du score à l'examen final.
+Ce n'est pas un diplôme officiel ni une certification CECRL délivrée par un organisme
+accrédité. Le QR code vérifie que le certificat existe dans la base PK English.
+
+PARTIE 1 — CRÉER LE PROJET SUPABASE
+-----------------------------------
+1. Ouvre https://supabase.com/ et connecte-toi.
+2. Clique sur New project / Nouveau projet.
+3. Choisis ton organisation, donne le nom : PK-English.
+4. Choisis un mot de passe fort pour la base de données et conserve-le en lieu sûr.
+5. Choisis une région proche de tes utilisateurs si elle est proposée.
+6. Clique sur Create new project et attends la fin de la création.
+
+PARTIE 2 — CRÉER LES TABLES ET LES RÈGLES DE SÉCURITÉ
+-----------------------------------------------------
+1. Dans le tableau de bord de ton projet Supabase, ouvre SQL Editor.
+2. Clique sur New query.
+3. Dans le ZIP, ouvre le fichier SUPABASE-SETUP.sql.
+4. Copie tout son contenu et colle-le dans la fenêtre SQL Editor.
+5. Clique sur Run.
+6. Vérifie qu'aucune erreur SQL n'est affichée.
+
+Ce script crée automatiquement :
+- profiles : nom complet et numéro WhatsApp ;
+- learner_progress : progression et résultats de chaque utilisateur ;
+- certificates : certificats délivrés ;
+- certificate_verification : vue publique limitée aux informations de vérification ;
+- issue_pk_certificate : fonction sécurisée de délivrance du certificat ;
+- les règles RLS qui isolent les données de chaque compte.
+
+Ne crée pas ces tables manuellement : le script SQL s'en charge.
+
+PARTIE 3 — RÉCUPÉRER L'URL ET LA CLÉ SUPABASE
+--------------------------------------------
+Dans le tableau de bord Supabase :
+1. Ouvre ton projet PK-English.
+2. Clique sur l'icône Project Settings / roue dentée en bas de la barre latérale.
+3. Ouvre API (ou API Settings selon la présentation du tableau de bord).
+4. Repère Project URL : copie cette URL complète. Elle ressemble à :
+   https://abcdefghijk.supabase.co
+5. Ouvre la rubrique API Keys si elle est séparée.
+6. Copie la clé publique appelée Publishable key (souvent préfixée par sb_publishable_).
+   Sur les anciens projets, la clé publique peut s'appeler anon / public.
+
+ATTENTION :
+- Dans l'application, utilise uniquement la clé Publishable ou anon/public.
+- Ne mets JAMAIS la clé secret ou service_role dans le navigateur, dans le ZIP,
+  dans GitHub ou dans Vercel côté client.
+- La clé publique est prévue pour être utilisée dans le navigateur ; la sécurité
+  dépend des règles RLS installées par le script SQL.
+
+PARTIE 4 — REMPLACER LES DEUX VALEURS DANS LE CODE
+--------------------------------------------------
+1. Décompresse le ZIP sur ton ordinateur.
+2. Ouvre le dossier pk-english-app.
+3. Ouvre le fichier supabase-config.js avec VS Code ou un éditeur de texte.
+4. Tu verras ces deux lignes :
+
+   window.PK_SUPABASE_URL = "COLLER_ICI_L_URL_DU_PROJET";
+   window.PK_SUPABASE_ANON_KEY = "COLLER_ICI_LA_CLE_PUBLISHABLE_OU_ANON";
+
+5. Remplace uniquement le texte entre guillemets :
+
+   window.PK_SUPABASE_URL = "https://TON-PROJET.supabase.co";
+   window.PK_SUPABASE_ANON_KEY = "TA_CLE_PUBLISHABLE_OU_ANON";
+
+6. Enregistre le fichier.
+
+Tu n'as pas besoin de modifier app.js, account-system.js ou les autres fichiers pour
+ajouter les clés. Le fichier supabase-config.js est le seul endroit prévu pour cela.
+Ne supprime pas les guillemets et ne colle pas la clé service_role.
+
+PARTIE 5 — CONFIGURER L'AUTHENTIFICATION E-MAIL
+------------------------------------------------
+1. Dans Supabase, ouvre Authentication.
+2. Va dans Sign In / Providers (ou Providers).
+3. Vérifie que Email est activé.
+4. Dans Authentication > URL Configuration, règle Site URL sur l'adresse de ton site
+   Vercel, par exemple https://ton-projet.vercel.app.
+5. Ajoute aussi cette adresse dans Redirect URLs si Supabase la demande.
+6. Tu peux garder la confirmation d'e-mail activée : après inscription, l'utilisateur
+   devra confirmer son adresse avant sa première connexion. Le message affiché dans
+   PK English lui expliquera de vérifier sa boîte e-mail.
+
+Pour les tests, vérifie que l'e-mail de confirmation arrive bien. La livraison des
+messages dépend de la configuration e-mail du projet Supabase.
+
+PARTIE 6 — METTRE LA NOUVELLE VERSION SUR VERCEL
+------------------------------------------------
+1. Décompresse le ZIP.
+2. Ouvre le dossier pk-english-app : c'est ce dossier qui contient index.html,
+   app.js, style.css, les fichiers JS, les images et vercel.json.
+3. Remplace les anciens fichiers du projet GitHub par le contenu de ce dossier.
+   Conserve l'arborescence et le dossier img.
+4. Vérifie que supabase-config.js contient bien l'URL et la clé publique du projet.
+5. Envoie les modifications sur GitHub.
+6. Vercel détectera le changement et lancera un nouveau déploiement.
+7. Ouvre l'adresse Vercel et actualise complètement l'application.
+
+Le ZIP n'inclut aucune clé Supabase personnelle. Tu dois mettre les deux valeurs
+avant de publier la version.
+
+PARTIE 7 — COMMENT FONCTIONNE LE CERTIFICAT ?
+---------------------------------------------
+L'apprenant doit :
+1. créer un compte et confirmer son e-mail si la confirmation est activée ;
+2. terminer les 144 leçons ;
+3. réussir l'examen final avec au moins 65 % ;
+4. ouvrir Bilan des 6 mois et certificat ;
+5. cliquer sur Générer mon certificat.
+
+Le serveur Supabase vérifie la progression sauvegardée et le résultat final avant
+la création du certificat. Le barème interne est :
+- A1 Beginner : 65 à 69 % ;
+- A2 Elementary : 70 à 74 % ;
+- B1 Intermediate : 75 à 79 % ;
+- B2 Upper Intermediate : 80 à 84 % ;
+- C1 Advanced : 85 à 89 % ;
+- C2 Proficiency : 90 à 100 %.
+
+Le certificat affiche le nom de l'apprenant, le niveau, la date, le score et un numéro
+unique PKEN-.... Le QR code ouvre la page publique de vérification. Pour obtenir le
+PDF, l'utilisateur clique sur Télécharger le certificat PDF puis choisit
+« Enregistrer au format PDF » dans la fenêtre d'impression du navigateur.
+
+PARTIE 8 — AJOUTER LE PROFIL V10 ET LE STOCKAGE DES PHOTOS
+-----------------------------------------------------------
+La base de comptes et la configuration Supabase existantes sont conservées.
+Pour activer les nouveaux champs du profil et le téléversement des photos :
+1. Ouvre Supabase > SQL Editor > New query.
+2. Ouvre le nouveau fichier SUPABASE-PROFILE-V10.sql.
+3. Copie tout son contenu et clique sur Run.
+4. Le script ajoute les colonnes du profil et crée le bucket public pk-avatars.
+5. Les règles Storage autorisent chaque utilisateur connecté à modifier uniquement
+   les fichiers placés dans son propre dossier utilisateur.
+Ne relance pas SUPABASE-SETUP.sql pour cette mise à jour : utilise uniquement
+SUPABASE-PROFILE-V10.sql. Ne modifie pas supabase-config.js si tes clés actuelles
+sont déjà renseignées dans ton projet.
+
+PARTIE 9 — NOUVEAU JEU ET GUIDE
+--------------------------------
+Depuis l’accueil, ouvre « Jeu : construis tes phrases ».
+- Choisis Tout, A1, A2, B1 ou B2.
+- Lis la phrase française.
+- Appuie sur les mots anglais pour les placer dans le bon ordre.
+- Utilise Annuler ou Recommencer pour corriger ta construction.
+- Appuie sur Vérifier pour voir si la phrase est correcte.
+- Une première réussite rapporte 5 XP ; une phrase déjà réussie ne rapporte pas
+  de nouveaux points lors des répétitions.
+- Passe à la phrase suivante. Les réussites sont sauvegardées avec la progression.
+Le jeu contient 164 phrases originales, réparties en quatre niveaux.
+Le bouton « Guide d’utilisation » explique le parcours, les outils et les conditions
+requises pour le certificat.
+
+PARTIE 10 — TESTS À FAIRE APRÈS LE DÉPLOIEMENT
+--------------------------------------------
+[ ] L'accueil s'affiche sans inscription.
+[ ] Un visiteur peut ouvrir la page d'inscription.
+[ ] Le formulaire demande nom, e-mail, WhatsApp et mot de passe.
+[ ] Un compte de test peut être créé et confirmé.
+[ ] Le profil peut être modifié et la photo téléversée.
+[ ] Un utilisateur ne peut modifier que sa propre photo.
+[ ] Le jeu de phrases affiche les 164 phrases et vérifie les réponses.
+[ ] Les XP et les phrases réussies restent sauvegardés après reconnexion.
+[ ] Le guide d’utilisation est accessible depuis l’accueil.
+[ ] La connexion fonctionne.
+[ ] Les pages de cours sont bloquées pour les visiteurs non connectés.
+[ ] Une progression de test est sauvegardée dans Supabase.
+[ ] Après déconnexion/reconnexion, la progression réapparaît.
+[ ] Le certificat reste verrouillé avant les 144 leçons et l'examen réussi.
+[ ] Après validation des conditions, le certificat est créé.
+[ ] Le QR code ouvre une page qui confirme l'authenticité du certificat.
+[ ] L'impression permet d'enregistrer le certificat en PDF.
+
+DÉPANNAGE RAPIDE
+----------------
+- « Supabase n'est pas configuré » : vérifie les deux valeurs de supabase-config.js.
+- « Invalid API key » : récupère à nouveau la clé Publishable/anon du bon projet.
+- « relation does not exist » : le fichier SUPABASE-SETUP.sql n'a pas été exécuté
+  correctement dans SQL Editor.
+- Inscription sans connexion immédiate : vérifie l'e-mail de confirmation.
+- QR code sans résultat : vérifie que la vue certificate_verification existe et que
+  le site est en ligne avec la bonne URL Supabase.
+- Les cours semblent rester en ancienne version : ferme l'application installée,
+  rouvre le site, actualise ; si nécessaire, efface les données du site pour retirer
+  l'ancien cache PWA.
+
+FICHIERS AJOUTÉS OU MODIFIÉS
+----------------------------
+Ajoutés :
+- phrase-game-data.js : banque de 164 phrases du jeu ;
+- SUPABASE-PROFILE-V10.sql : extension des profils et politiques du stockage ;
+- supabase-config.js : URL et clé publique à renseigner.
+- account-system.js : inscription, connexion, synchronisation, profil, jeu, guide, certificat et QR.
+- SUPABASE-SETUP.sql : tables, règles de sécurité et fonction de certification.
+- SUPABASE-GUIDE-FR.txt : le présent guide.
+
+Modifiés :
+- index.html : chargement des bibliothèques et nouveaux modules.
+- style.css : accueil public, formulaires, certificat et impression PDF.
+- sw.js : cache PWA mis à jour.
+
+En cas de doute, ne partage jamais ton mot de passe Supabase, ta clé service_role,
+le mot de passe d'un compte utilisateur ou une capture qui les rend visibles.
+
+LIMITE DE SÉCURITÉ À CONNAÎTRE
+------------------------------
+Les comptes, l'accès individuel aux données et l'existence des certificats sont gérés
+par Supabase avec RLS. La progression et le résultat de l'examen sont toutefois
+calculés par la version actuelle de l'application dans le navigateur, puis synchronisés.
+Un utilisateur techniquement avancé pourrait modifier ses données locales avant leur
+synchronisation. Le QR code confirme qu'un certificat est enregistré dans la base ;
+il ne transforme pas ce parcours en examen surveillé ou en certification officielle.
+Pour une certification à forte valeur institutionnelle, il faudra plus tard déplacer
+la correction de l'examen final vers un service serveur et contrôler les tentatives.

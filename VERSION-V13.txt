@@ -1,0 +1,6 @@
+PK ENGLISH — V13 + système de notifications
+- Moteur PKNotify (permission, test, planification locale)
+- Page Paramètres → Notifications (types, horaires, jours)
+- Bannière d’activation sur l’accueil
+- Service worker : affichage + clic vers la bonne page
+- Mot du jour, défi du jour, 3 rappels d’étude

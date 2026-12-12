@@ -1,0 +1,12 @@
+PK ENGLISH V12 — ACCÈS PREMIUM
+
+Correction : lorsqu’un utilisateur active un code Premium valide, tous les verrous commerciaux sont levés :
+- mois et semaines du parcours ;
+- leçons et quiz associés ;
+- les cinq jeux, sans seuil de progression ;
+- séances Reading à partir de la quatrième ;
+- fiches et contenus du pack d’examens Premium.
+
+La condition pédagogique de certification reste distincte du paiement : au moins 87 leçons sur 144 (60 %) doivent être terminées avant l’évaluation finale donnant accès au certificat.
+
+Activation : le déverrouillage s’applique après activation du code Premium valide dans l’écran Premium. Les achats WhatsApp doivent toujours être suivis de la remise d’un code d’activation personnel.
