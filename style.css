@@ -596,3 +596,26 @@ html{font-size:calc(16px * var(--pk-font-scale,1))}
 .pk-test-hero b{display:block;font-size:18px;margin-bottom:6px}
 .pk-test-hero p{margin:0;opacity:.9;font-size:14px;line-height:1.45}
 .pk-tests-body h2{margin-top:18px}
+
+/* V19 — verbes irréguliers responsive (mobile) */
+.card > table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card > table table,
+table{font-size:13px}
+td,th{padding:8px 5px;word-break:break-word;hyphens:auto}
+@media(max-width:520px){
+  table{font-size:12px}
+  td,th{padding:8px 4px}
+  /* Verbes : empiler en cartes sur téléphone */
+  .verb-table{display:block;width:100%;border:0}
+  .verb-table thead{display:none}
+  .verb-table tbody{display:block}
+  .verb-table tr.f{display:flex;flex-wrap:wrap;gap:6px 12px;padding:12px 10px;border-bottom:1px solid var(--line);background:var(--sf);align-items:center}
+  .verb-table tr.f:last-child{border-bottom:0}
+  .verb-table td{border:0;padding:2px 0;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+  .verb-table td:nth-child(1){font-weight:700}
+  .verb-table td:last-child{flex:1 1 100%;margin-top:2px;padding-top:6px;border-top:1px dashed var(--line)}
+}
+
+/* Bouton installer dans le profil */
+.pk-install-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0}
+.pk-install-tip{font-size:12px;color:var(--mut);margin:4px 0 10px;line-height:1.4}

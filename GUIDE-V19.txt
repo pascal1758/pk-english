@@ -1,0 +1,28 @@
+PK English V19 — Corrections demandées
+======================================
+
+1. Bouton « Installer l’application » dans le Profil
+   - En plus de la barre d’installation automatique (banner),
+     un bouton est maintenant visible dans l’écran Profil.
+   - Sur Android / Chrome / Edge : lance l’installation PWA.
+   - Sur iPhone / iPad : affiche les instructions « Partager → Sur l’écran d’accueil ».
+
+2. Prononciation figurée — traductions françaises
+   - Chaque entrée de la liste (environ 810) a désormais une traduction française.
+   - Les phrases et mots qui n’avaient pas de champ « fr » sont complétés.
+
+3. Verbes irréguliers (et réguliers) sur téléphone
+   - Le tableau ne déborde plus : sur mobile, chaque verbe s’affiche
+     en carte empilée (base, prétérit, participe, sens) au lieu d’une
+     grille trop large.
+
+Fichiers principaux modifiés :
+- app.js (install global, table verbes, bouton profil de base)
+- account-system.js (bouton dans le profil connecté)
+- pk-pro.js (raccourci installer dans le panneau profil)
+- style.css (styles responsive verb-table + bouton)
+- content-debrouille.js (traductions FR de la prononciation figurée)
+
+Déploiement : remplacer les fichiers du site par ce ZIP, puis redéployer.
+Après mise à jour, demander aux utilisateurs de recharger l’app une ou deux fois
+(et de fermer/rouvrir l’app installée pour le nouveau cache SW si besoin).

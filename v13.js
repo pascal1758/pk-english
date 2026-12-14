@@ -701,7 +701,8 @@ R.me=function(){
     listGroup(
       listRow('#/settings','settings','#f25c00','Paramètres','Voix, notifications, apparence')+
       listRow('#/premium','star','#e0a100',isPrem?'Premium activé':'Premium','Accès à vie · 2 000 F CFA')+
-      listRow('#/notifications','bell','#c2255c','Notifications','Rappels')
+      listRow('#/notifications','bell','#c2255c','Notifications','Rappels')+
+      '<a class="pk-list-row" href="#" id="pkInstallApp" role="button"><span class="pk-list-ico" style="--c:#0b7a75">📲</span><span class="pk-list-txt"><b>Installer l’application</b><small>Sur l’écran d’accueil · hors ligne</small></span><i class="pk-chev">›</i></a>'
     )+
     sectionTitle('Apprentissage')+
     listGroup(

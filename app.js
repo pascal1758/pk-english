@@ -97,8 +97,8 @@ function filterBox(ph){return '<input type="search" id="q" placeholder="'+ph+'" 
 function bindFilter(sel){var q=document.getElementById("q");q.oninput=function(){var v=norm(q.value);document.querySelectorAll(sel).forEach(function(r){r.style.display=norm(r.textContent).indexOf(v)>=0?"":"none"})}}
 R.tool=function(k){
   var b=back('#/tools','Outils'),h;
-  if(k==="irr"){h=b+'<h1>Verbes irréguliers</h1><p class="mut">'+X.irr.length+' verbes essentiels. Touche '+ic("vol")+' pour écouter les trois formes.</p><a class="btn p full" href="#/quiz/irr">'+ic("target")+' S’entraîner</a><p>'+filterBox("Chercher un verbe…")+'</p><div class="card">'+table(X.irr.map(function(v){return ['<b>'+esc(v.b)+'</b>',esc(v.p),esc(v.pp),esc(v.fr)+' '+sb(v.b+", "+v.p.split("-")[0]+", "+v.pp)]}),['Base','Prétérit','Part. passé','Sens']).replace(/<tr><td/g,'<tr class="f"><td')+'</div>';setTimeout(function(){bindFilter("tr.f")});return h}
-  if(k==="reg"){h=b+'<h1>Verbes réguliers</h1><div class="card"><b>Règle</b> : prétérit et participe passé = base + <b>-ed</b>.<ul><li>Verbe en -e : + d (live → lived)</li><li>Consonne + y : y → ied (study → studied)</li><li>Consonne-voyelle-consonne courte : on double (stop → stopped)</li></ul>Prononciation : /t/, /d/ ou /id/ (wanted, played, worked).</div><a class="btn p full" href="#/quiz/reg">'+ic("target")+' S’entraîner</a><p>'+filterBox("Chercher un verbe…")+'</p><div class="card">'+table(X.reg.map(function(v){return ['<b>'+esc(v.b)+'</b>',esc(v.p)+' / '+esc(v.p),esc(v.fr)+' '+sb(v.b+", "+v.p)]}),['Base','Prétérit / Part. passé','Sens']).replace(/<tr><td/g,'<tr class="f"><td')+'</div>';setTimeout(function(){bindFilter("tr.f")});return h}
+  if(k==="irr"){h=b+'<h1>Verbes irréguliers</h1><p class="mut">'+X.irr.length+' verbes essentiels. Touche '+ic("vol")+' pour écouter les trois formes.</p><a class="btn p full" href="#/quiz/irr">'+ic("target")+' S’entraîner</a><p>'+filterBox("Chercher un verbe…")+'</p><div class="card">'+table(X.irr.map(function(v){return ['<b>'+esc(v.b)+'</b>',esc(v.p),esc(v.pp),esc(v.fr)+' '+sb(v.b+", "+v.p.split("-")[0]+", "+v.pp)]}),['Base','Prétérit','Part. passé','Sens']).replace(/<table>/,'<table class="verb-table">').replace(/<tr><td/g,'<tr class="f"><td')+'</div>';setTimeout(function(){bindFilter("tr.f")});return h}
+  if(k==="reg"){h=b+'<h1>Verbes réguliers</h1><div class="card"><b>Règle</b> : prétérit et participe passé = base + <b>-ed</b>.<ul><li>Verbe en -e : + d (live → lived)</li><li>Consonne + y : y → ied (study → studied)</li><li>Consonne-voyelle-consonne courte : on double (stop → stopped)</li></ul>Prononciation : /t/, /d/ ou /id/ (wanted, played, worked).</div><a class="btn p full" href="#/quiz/reg">'+ic("target")+' S’entraîner</a><p>'+filterBox("Chercher un verbe…")+'</p><div class="card">'+table(X.reg.map(function(v){return ['<b>'+esc(v.b)+'</b>',esc(v.p)+' / '+esc(v.p),esc(v.fr)+' '+sb(v.b+", "+v.p)]}),['Base','Prétérit / Part. passé','Sens']).replace(/<table>/,'<table class="verb-table">').replace(/<tr><td/g,'<tr class="f"><td')+'</div>';setTimeout(function(){bindFilter("tr.f")});return h}
   if(k==="adv"){h=b+'<h1>Adverbes</h1><div class="card">Un adverbe modifie un verbe, un adjectif ou un autre adverbe. Beaucoup se forment avec adjectif + <b>-ly</b> (quick → quickly). Irréguliers : good → well, fast → fast, hard → hard.</div>';
     Object.keys(X.adv).forEach(function(c){h+='<h3>'+esc(c)+'</h3><div class="card">'+table(X.adv[c].map(function(v){return enRow(v[0],v[1])}))+'</div>'});return h}
   if(k==="adj"){h=b+'<h1>Adjectifs</h1><div class="card">En anglais, l’adjectif ne change jamais : pas de féminin, pas de pluriel (a tall boy, tall girls).</div>';
@@ -184,7 +184,7 @@ R.share=function(){
 };
 R.me=function(){
   return '<h1>Profil</h1><div class="card"><b>⭐ '+S.xp+' XP</b> • 🔥 série de '+S.streak+' jour(s)<br>'+doneCount()+' leçons terminées sur 144</div>'+
-  '<a class="btn p full" href="#/premium">'+ic("star")+' '+(PK.isPrem&&PK.isPrem()?'Premium activé':'Débloquer le premium')+'</a><p></p><a class="btn full" href="#/share">'+ic("share")+' Partager l’application</a><h3>Réglages</h3><div class="card"><label>Vitesse de la voix<br><select id="rate"><option value="0.7">Lente</option><option value="0.9">Normale</option><option value="1.1">Rapide</option></select></label><p><label>Thème<br><select id="th"><option value="">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></p><button class="btn" data-say="Hello! Nice to meet you.">'+ic("vol")+' Tester la voix</button></div>'+
+  '<a class="btn p full" href="#/premium">'+ic("star")+' '+(PK.isPrem&&PK.isPrem()?'Premium activé':'Débloquer le premium')+'</a><p></p><a class="btn full" href="#/share">'+ic("share")+' Partager l’application</a><button class="btn p full pk-install-btn" id="pkInstallApp" type="button" onclick="window.PK_doInstallApp&&window.PK_doInstallApp()">📲 Installer l’application</button><p class="pk-install-tip mut">Ajoute PK English sur ton écran d’accueil pour y accéder hors ligne.</p><h3>Réglages</h3><div class="card"><label>Vitesse de la voix<br><select id="rate"><option value="0.7">Lente</option><option value="0.9">Normale</option><option value="1.1">Rapide</option></select></label><p><label>Thème<br><select id="th"><option value="">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></p><button class="btn" data-say="Hello! Nice to meet you.">'+ic("vol")+' Tester la voix</button></div>'+
   '<h3>Données</h3><button class="btn full" id="rst">Effacer ma progression</button>'+
   '<p class="mut">Contenu : Manuel complet de formation, 6 mois • 24 semaines • 144 leçons. L’application fonctionne hors ligne après la première ouverture.</p>'
 };
@@ -211,8 +211,20 @@ window.PK={S:S,D:D,X:X,R:R,app:app,esc:esc,norm:norm,shuffle:shuffle,ic:ic,ring:
 window.PK.start=function(){theme();stats();route()};
 // Installation PWA
 var dp,ib=document.getElementById("install");
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ib.style.display="flex"});
-document.getElementById("installBtn").onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){ib.style.display="none"})}else ib.style.display="none"};
+window.PK_DP=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;window.PK_DP=e;ib.style.display="flex";var b=document.getElementById("pkInstallApp");if(b){b.style.display="";b.disabled=false}});
+function doInstallApp(){
+  if(window.PK_DP){window.PK_DP.prompt();window.PK_DP.userChoice.then(function(){ib.style.display="none";window.PK_DP=null;var b=document.getElementById("pkInstallApp");if(b)b.style.display="none"})}
+  else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+    alert("Sur iPhone / iPad : appuie sur le bouton Partager (□↑), puis « Sur l’écran d’accueil ».");
+  } else {
+    alert("L’installation n’est pas proposée pour le moment. Ouvre l’app dans Chrome ou Edge, ou utilise le menu du navigateur « Installer l’application ».");
+  }
+}
+window.PK_doInstallApp=doInstallApp;
+document.addEventListener('click',function(e){var b=e.target.closest('#pkInstallApp');if(!b)return;e.preventDefault();doInstallApp();});
+
+document.getElementById("installBtn").onclick=function(){doInstallApp()};
 document.getElementById("closeInstall").onclick=function(){ib.style.display="none"};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone){document.getElementById("iosTip").textContent="Sur iPhone : Partager, puis « Sur l’écran d’accueil »";document.getElementById("installBtn").style.display="none";ib.style.display="flex"}
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js");
