@@ -28,16 +28,104 @@ function page(i){
  return h;
 }
 R.reading=function(i){return i===undefined?list():page(i)};
-function bind(){var p=(location.hash||'').split('/'),i=+(p[2]||0),u=units[i];if(p[1]!=='reading'||!u)return;
-var speak=document.getElementById('readSpeak');if(speak)speak.onclick=function(){if(window.speechSynthesis){var x=new SpeechSynthesisUtterance(u.text.replace(/\n/g,' '));x.lang='en-US';x.rate=(S.rate||.9);speechSynthesis.cancel();speechSynthesis.speak(x)}};
-var check=document.getElementById('checkReading');if(check)check.onclick=function(){var score=0,missing=0,ans=state.answers[i]||{};u.qs.forEach(function(q,j){var el=document.querySelector('input[name="rq'+j+'"]:checked');if(!el)missing++;else ans[j]=el.value;if(ans[j]===q[1])score++});ans.analysis=ans.analysis||{};document.querySelectorAll('[data-analysis]').forEach(function(el){ans.analysis[el.dataset.analysis]=el.value});state.answers[i]=ans;persist();var out=document.getElementById('readFeedback');if(missing){out.innerHTML='<p class="read-warning">Réponds aux '+missing+' question(s) restante(s), puis vérifie à nouveau.</p>';return}out.innerHTML='<div class="read-result"><b>Résultat : '+score+' / '+u.qs.length+'</b><p class="mut">Correction détaillée de chaque question :</p></div>'+u.qs.map(function(q,j){var ok=ans[j]===q[1];var explain=q[3]||'Relis le passage et repère la phrase qui justifie la bonne réponse.';return '<div class="correction-card '+(ok?'is-ok':'is-ko')+'"><div class="correction-status">'+(ok?'✓ Correct':'✗ À revoir')+' · Question '+(j+1)+'</div><p class="correction-q"><b>'+esc(q[0])+'</b></p><p><span class="mut">Ta réponse :</span> '+esc(ans[j]||'—')+'</p><p><span class="mut">Bonne réponse :</span> <b>'+esc(q[1])+'</b></p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(explain)+'</p><p class="mut">Réponse modèle : « '+esc(q[1])+' ».</p></div></div>'}).join('');};
-var draft=document.getElementById('readDraft');if(draft)draft.oninput=function(){state.drafts[i]=draft.value;persist();document.getElementById('readWordCount').textContent=countWords(draft.value)+' mots'};
-document.querySelectorAll('[data-analysis]').forEach(function(el){el.oninput=function(){var a=state.answers[i]||{};a.analysis=a.analysis||{};a.analysis[el.dataset.analysis]=el.value;state.answers[i]=a;persist()}});
-document.querySelectorAll('[data-rubric]').forEach(function(el){el.onchange=function(){state.rubrics[i]=state.rubrics[i]||[];state.rubrics[i][+el.dataset.rubric]=el.checked;persist()}});
-var finish=document.getElementById('finishReading');if(finish)finish.onclick=function(){var n=countWords(draft?draft.value:'');if(n<u.min){document.getElementById('finishFeedback').innerHTML='<p class="read-warning">Ton texte contient '+n+' mots. Essaie d’atteindre au moins '+u.min+' mots avant de terminer.</p>';return}var checks=(state.rubrics[i]||[]).filter(Boolean).length;state.done[i]=1;persist();P.gain(25);var analysisHtml='';(u.analysis||[]).forEach(function(q,j){var user=((state.answers[i]||{}).analysis||{})[j]||'';analysisHtml+='<div class="correction-card"><div class="correction-status">Analyse '+(j+1)+'</div><p class="correction-q"><b>'+esc(q)+'</b></p><p><span class="mut">Ta réponse :</span> '+(user?esc(user):'<i class="mut">Non rédigée</i>')+'</p><div class="correction-example"><b>Exemple de correction</b><p>Réponds en t’appuyant sur le texte : idée claire + justification (citation ou reformulation) + courte conclusion.</p></div></div>'});
-document.getElementById('finishFeedback').innerHTML='<div class="read-result"><b>Séance terminée · +25 XP</b><p>Rédaction : '+n+' mots. Auto-vérification : '+checks+'/6 critères.</p></div>'+analysisHtml+'<div class="correction-card"><div class="correction-status">Production écrite</div><p class="correction-q"><b>'+esc(u.task||'')+'</b></p><div class="correction-example"><b>Exemple de correction (méthode)</b><p>Introduction (sujet), 2 idées développées avec exemples, conclusion. Vérifie les temps, le nombre de mots ('+u.min+'–'+u.max+') et la clarté.</p><p class="mut">Compare ta structure à cette méthode. Une relecture par un enseignant reste utile.</p></div></div><a class="btn p full" href="#/reading">Voir ma progression</a>';finish.disabled=true};
+
+function currentReadingIndex(){
+  var p=(location.hash||'').replace(/^#\/?/,'').split('/');
+  if(p[0]!=='reading'||p[1]===undefined||p[1]==='')return null;
+  var i=+p[1];
+  return isNaN(i)?null:i;
 }
-// Add the new learning path to existing entry points without replacing existing content.
+
+function doCheckReading(){
+  var i=currentReadingIndex();if(i===null)return;
+  var u=units[i];if(!u)return;
+  var score=0,missing=0,ans=state.answers[i]||{};
+  u.qs.forEach(function(q,j){
+    var el=document.querySelector('input[name="rq'+j+'"]:checked');
+    if(!el)missing++;
+    else ans[j]=el.value;
+    if(ans[j]===q[1])score++;
+  });
+  ans.analysis=ans.analysis||{};
+  document.querySelectorAll('[data-analysis]').forEach(function(el){ans.analysis[el.dataset.analysis]=el.value});
+  state.answers[i]=ans;persist();
+  var out=document.getElementById('readFeedback');
+  if(missing){
+    if(out)out.innerHTML='<p class="read-warning">Réponds aux '+missing+' question(s) restante(s), puis vérifie à nouveau.</p>';
+    return;
+  }
+  if(out)out.innerHTML='<div class="read-result"><b>Résultat : '+score+' / '+u.qs.length+'</b><p class="mut">Correction détaillée de chaque question :</p></div>'+u.qs.map(function(q,j){
+    var ok=ans[j]===q[1];
+    var explain=q[3]||'Relis le passage et repère la phrase qui justifie la bonne réponse.';
+    return '<div class="correction-card '+(ok?'is-ok':'is-ko')+'"><div class="correction-status">'+(ok?'✓ Correct':'✗ À revoir')+' · Question '+(j+1)+'</div><p class="correction-q"><b>'+esc(q[0])+'</b></p><p><span class="mut">Ta réponse :</span> '+esc(ans[j]||'—')+'</p><p><span class="mut">Bonne réponse :</span> <b>'+esc(q[1])+'</b></p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(explain)+'</p><p class="mut">Réponse modèle : « '+esc(q[1])+' ».</p></div></div>';
+  }).join('');
+}
+
+function doFinishReading(){
+  var i=currentReadingIndex();if(i===null)return;
+  var u=units[i];if(!u)return;
+  var draft=document.getElementById('readDraft');
+  var n=countWords(draft?draft.value:'');
+  var out=document.getElementById('finishFeedback');
+  if(n<u.min){
+    if(out)out.innerHTML='<p class="read-warning">Ton texte contient '+n+' mots. Essaie d’atteindre au moins '+u.min+' mots avant de terminer.</p>';
+    return;
+  }
+  if(draft){state.drafts[i]=draft.value;persist()}
+  var checks=(state.rubrics[i]||[]).filter(Boolean).length;
+  state.done[i]=1;persist();
+  if(P.gain)P.gain(25);
+  var analysisHtml='';
+  (u.analysis||[]).forEach(function(q,j){
+    var user=((state.answers[i]||{}).analysis||{})[j]||'';
+    analysisHtml+='<div class="correction-card"><div class="correction-status">Analyse '+(j+1)+'</div><p class="correction-q"><b>'+esc(q)+'</b></p><p><span class="mut">Ta réponse :</span> '+(user?esc(user):'<i class="mut">Non rédigée</i>')+'</p><div class="correction-example"><b>Exemple de correction</b><p>Réponds en t’appuyant sur le texte : idée claire + justification + courte conclusion.</p></div></div>';
+  });
+  if(out)out.innerHTML='<div class="read-result"><b>Séance terminée · +25 XP</b><p>Rédaction : '+n+' mots. Auto-vérification : '+checks+'/6 critères.</p></div>'+analysisHtml+'<div class="correction-card"><div class="correction-status">Production écrite</div><p class="correction-q"><b>'+esc(u.task||'')+'</b></p><div class="correction-example"><b>Exemple de correction (méthode)</b><p>Introduction (sujet), 2 idées développées avec exemples, conclusion. Vérifie les temps et le nombre de mots ('+u.min+'–'+u.max+').</p></div></div><a class="btn p full" href="#/reading">Voir ma progression</a>';
+  var finish=document.getElementById('finishReading');
+  if(finish)finish.disabled=true;
+}
+
+if(!window.__pkReadingDelegated){
+  window.__pkReadingDelegated=true;
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t)return;
+    var el=t.id?t:(t.closest&&t.closest('button'));
+    var id=t.id||(el&&el.id)||'';
+    if(id==='checkReading'){e.preventDefault();doCheckReading();return}
+    if(id==='finishReading'){e.preventDefault();doFinishReading();return}
+    if(id==='readSpeak'){
+      e.preventDefault();
+      var i=currentReadingIndex();if(i===null)return;var u=units[i];if(!u)return;
+      if(window.speechSynthesis){var x=new SpeechSynthesisUtterance(u.text);x.lang='en-US';speechSynthesis.speak(x)}
+    }
+  },false);
+  document.addEventListener('input',function(e){
+    var el=e.target;if(!el)return;
+    var i=currentReadingIndex();if(i===null)return;
+    if(el.id==='readDraft'){
+      state.drafts[i]=el.value;persist();
+      var c=document.getElementById('readWordCount');if(c)c.textContent=countWords(el.value)+' mots';
+      return;
+    }
+    if(el.getAttribute&&el.getAttribute('data-analysis')!=null){
+      var a=state.answers[i]||{};a.analysis=a.analysis||{};a.analysis[el.getAttribute('data-analysis')]=el.value;state.answers[i]=a;persist();
+    }
+  },false);
+  document.addEventListener('change',function(e){
+    var el=e.target;if(!el)return;
+    var i=currentReadingIndex();if(i===null)return;
+    if(el.name&&el.name.indexOf('rq')===0){
+      var ans=state.answers[i]||{};ans[+el.name.replace('rq','')]=el.value;state.answers[i]=ans;persist();
+      return;
+    }
+    if(el.getAttribute&&el.getAttribute('data-rubric')!=null){
+      state.rubrics[i]=state.rubrics[i]||[];state.rubrics[i][+el.getAttribute('data-rubric')]=el.checked;persist();
+    }
+  },false);
+}
+
+function bind(){ /* conservé pour compatibilité */ }
+
 var oldHome=R.home;R.home=function(){var h=oldHome();return h+'<a class="shr read-home-link" href="#/reading"><span class="ico">Aa</span><span class="grow"><b>Reading & Writing</b><span class="mut">Textes, compréhension, analyse et rédaction progressive</span></span>›</a>'};
 var oldTests=R.tests;R.tests=function(){return oldTests()+'<h2>Parcours de lecture et rédaction</h2><a class="les" href="#/reading"><span class="num">Aa</span><span class="grow"><b>English Reading & Writing</b><div class="mut">'+Object.keys(state.done).length+' / '+units.length+' séances · A2 à C1</div></span>›</a>'};
 window.addEventListener('hashchange',function(){setTimeout(bind,0)});setTimeout(bind,0);if(P.start)P.start();

@@ -46,3 +46,18 @@ Après validation d’un exercice de compréhension / épreuve :
   correction / modèle de réponse après enregistrement du bilan ;
 - même principe sur le diagnostic et le parcours Reading & Writing.
 
+
+V20c — Boutons Corriger / Enregistrer qui ne répondaient pas en ligne
+=====================================================================
+Cause : les clics étaient attachés au moment du rendu de la page. En production
+(cache service worker + re-render du routeur), les boutons étaient affichés
+sans écouteur d’événement.
+
+Correction :
+- délégation d’événements au niveau document (les boutons marchent même après
+  rechargement du HTML) ;
+- version de cache SW passée à pk-english-v20-fix ;
+- paramètres ?v=20 sur assessment-pro.js, reading-course.js, pk-pro.js, style.css.
+
+Après déploiement : recharger deux fois, ou vider le cache / fermer-rouvrir
+l’app installée.

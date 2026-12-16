@@ -27,39 +27,226 @@ h+='<section class="assessment-section"><span class="eyebrow">03 · ANALYSIS</sp
 h+='<section class="assessment-section"><span class="eyebrow">04 · WRITING</span><h2>Your writing task</h2><p>'+esc(t.task)+'</p><div class="assessment-target">Objectif : '+t.min+'–'+t.max+' mots</div><textarea id="assessmentDraft" rows="9" placeholder="Write your answer here…">'+esc(draft)+'</textarea><div class="assessment-wordline"><span id="assessmentCount">'+words(draft)+' mots</span><span id="draftAutoMsg">Brouillon sauvegardé automatiquement</span></div><div class="assessment-rubric"><b>Grille d’autoévaluation</b>'+['I answered every part of the task.','My ideas are clear and well organised.','I used examples or explanations.','My grammar and vocabulary are appropriate.','I checked spelling and punctuation.'].map(function(x,j){return '<label><input type="checkbox" data-assessment-rubric="'+j+'" '+(rub[j]?'checked':'')+'><span>'+x+'</span></label>'}).join('')+'</div><button class="btn p full" id="finishAssessment">Enregistrer mon travail et voir le bilan</button><div id="finishAssessmentFeedback"></div></section>';
 return h}
 
-function bindPage(){var hash=(location.hash||'').split('/'),id=hash[2];if(hash[1]!=='assessment')return;if(id==='diagnostic'){bindDiagnostic();return}var t=tests.filter(function(x){return x.id===id})[0];if(!t)return;var root=document.getElementById('checkAssessment');if(root&&root.dataset.bound==='1')return;if(root)root.dataset.bound='1';
+
+/* ---------- Liaison robuste des boutons (délégation d'événements) ---------- */
+function currentAssessmentId(){
+  var p=(location.hash||'').replace(/^#\/?/,'').split('/');
+  if(p[0]!=='assessment')return null;
+  return p[1]||null;
+}
 function normAns(a){var o={};if(!a)return o;Object.keys(a).forEach(function(k){o[+k]=a[k]});return o}
-var ta=document.getElementById('assessmentDraft');
-if(ta){ta.oninput=function(){store.drafts[id]=ta.value;save();var el=document.getElementById('assessmentCount');if(el)el.textContent=words(ta.value)+' mots';var m=document.getElementById('draftAutoMsg');if(m){m.textContent='Brouillon enregistré ✓';m.style.color='var(--ok,#16834a)'}}}
-document.querySelectorAll('input[name^="aq"]').forEach(function(el){el.onchange=function(){store.answers[id]=store.answers[id]||{};var j=+el.name.replace('aq','');store.answers[id][j]=el.value;save()}});
-document.querySelectorAll('[data-assessment-analysis]').forEach(function(el){el.oninput=function(){store.analysis[id]=store.analysis[id]||{};store.analysis[id][el.dataset.assessmentAnalysis]=el.value;save();var m=document.getElementById('analysisSaveMsg');if(m){m.textContent='Réponses d’analyse enregistrées ✓';m.style.color='var(--ok,#16834a)'}}});
-document.querySelectorAll('[data-assessment-rubric]').forEach(function(el){el.onchange=function(){store.rubrics[id]=store.rubrics[id]||[];store.rubrics[id][+el.dataset.assessmentRubric]=el.checked;save()}});
-function renderComprehensionFeedback(score,a){var fb=document.getElementById('assessmentFeedback');if(!fb)return;
-var cards=t.qs.map(function(q,j){var ok=a[j]===q[1];var explain=q[3]||'Repère dans le texte la phrase qui justifie la réponse.';
-return '<div class="correction-card '+(ok?'is-ok':'is-ko')+'"><div class="correction-status">'+(ok?'✓ Correct':'✗ À revoir')+' · Question '+(j+1)+'</div><p class="correction-q"><b>'+esc(q[0])+'</b></p><p><span class="mut">Ta réponse :</span> '+esc(a[j]||'—')+'</p><p><span class="mut">Bonne réponse :</span> <b>'+esc(q[1])+'</b></p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(explain)+'</p><p class="mut">Réponse modèle : « '+esc(q[1])+' ».</p></div></div>'
-}).join('');
-fb.innerHTML='<div class="assessment-result"><b>Résultat compréhension : '+score+' / '+t.qs.length+'</b><p class="mut">Voici la correction détaillée de chaque question.</p></div>'+cards+'<p class="mut" style="margin-top:10px">Ce score mesure la compréhension écrite. Corrige aussi l’analyse et la rédaction plus bas.</p>';
-t.qs.forEach(function(q,j){document.querySelectorAll('input[name="aq'+j+'"]').forEach(function(inp){var lab=inp.closest('label');if(!lab)return;lab.classList.remove('opt-ok','opt-ko');if(inp.value===q[1])lab.classList.add('opt-ok');else if(inp.checked&&inp.value!==q[1])lab.classList.add('opt-ko')})})}
-var check=document.getElementById('checkAssessment');
-if(check)check.onclick=function(){var score=0,missing=0,a=normAns(store.answers[id]||{});t.qs.forEach(function(q,j){var el=document.querySelector('input[name="aq'+j+'"]:checked');if(!el)missing++;else a[j]=el.value;if(a[j]===q[1])score++});if(missing){document.getElementById('assessmentFeedback').innerHTML='<p class="read-warning">Réponds aux '+missing+' question(s) restante(s) avant de corriger.</p>';return}store.answers[id]=a;store.results[id]=score;save();renderComprehensionFeedback(score,a);check.textContent='Revoir la correction'};
-// Auto-show previous correction if answers exist
-if(store.results[id]!=null&&store.answers[id]){var a0=normAns(store.answers[id]);renderComprehensionFeedback(store.results[id],a0);if(check)check.textContent='Revoir / recalculer la correction'}
-var finish=document.getElementById('finishAssessment');
-if(finish)finish.onclick=function(){var n=words(ta?ta.value:'');if(n<t.min){document.getElementById('finishAssessmentFeedback').innerHTML='<p class="read-warning">Ton texte contient '+n+' mots. Vise au moins '+t.min+' mots avant d’enregistrer le bilan.</p>';return}store.drafts[id]=ta?ta.value:store.drafts[id]||'';var checks=(store.rubrics[id]||[]).filter(Boolean).length;var comp=store.results[id];save();
-var html='<div class="assessment-result"><b>Bilan enregistré</b><p>Production écrite : <b>'+n+' mots</b> (objectif '+t.min+'–'+t.max+'). Autoévaluation : <b>'+checks+' / 5</b>.</p>'+(comp!=null?'<p>Compréhension : <b>'+comp+' / '+t.qs.length+'</b>.</p>':'<p class="mut">Corrige aussi la compréhension plus haut.</p>')+'</div>';
-// Analysis corrections
-html+='<div class="section-heading"><h2>Correction — Analyse</h2></div>';
-(t.analysis||[]).forEach(function(q,j){var user=(store.analysis[id]||{})[j]||(store.analysis[id]||{})[String(j)]||'';var model=(t.analysisModels&&t.analysisModels[j])||'Développe ta réponse avec une idée claire, une justification tirée du texte et une phrase de conclusion.';
-html+='<div class="correction-card"><div class="correction-status">Question d’analyse '+(j+1)+'</div><p class="correction-q"><b>'+esc(q)+'</b></p><p><span class="mut">Ta réponse :</span> '+(user?esc(user):'<i class="mut">Non rédigée</i>')+'</p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(model)+'</p></div></div>'});
-// Writing model
-html+='<div class="section-heading"><h2>Correction — Production écrite</h2></div>';
-html+='<div class="correction-card"><div class="correction-status">Sujet d’expression écrite</div><p class="correction-q"><b>'+esc(t.task)+'</b></p><p><span class="mut">Ton texte :</span> '+n+' mots enregistrés</p><div class="correction-example"><b>Exemple de correction (modèle de réponse)</b><p style="white-space:pre-line">'+esc(t.writingModel||'Structure conseillée : introduction (sujet), 2 idées développées avec exemples, conclusion. Vérifie les temps, les accords et le nombre de mots.')+'</p><p class="mut">Ne copie pas le modèle : compare la structure, le vocabulaire et la clarté avec ta propre rédaction.</p></div></div>';
-html+='<p class="mut">Les exemples aident à comprendre le niveau attendu. Une correction par un enseignant reste utile pour la grammaire fine.</p><a class="btn full" href="#/assessment">Retour au catalogue</a>';
-document.getElementById('finishAssessmentFeedback').innerHTML=html;finish.textContent='Travail enregistré ✓';finish.disabled=true}
+
+function renderComprehensionFeedback(t,score,a){
+  var fb=document.getElementById('assessmentFeedback');if(!fb||!t)return;
+  var cards=t.qs.map(function(q,j){
+    var ok=a[j]===q[1];
+    var explain=q[3]||'Repère dans le texte la phrase qui justifie la réponse.';
+    return '<div class="correction-card '+(ok?'is-ok':'is-ko')+'"><div class="correction-status">'+(ok?'✓ Correct':'✗ À revoir')+' · Question '+(j+1)+'</div><p class="correction-q"><b>'+esc(q[0])+'</b></p><p><span class="mut">Ta réponse :</span> '+esc(a[j]||'—')+'</p><p><span class="mut">Bonne réponse :</span> <b>'+esc(q[1])+'</b></p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(explain)+'</p><p class="mut">Réponse modèle : « '+esc(q[1])+' ».</p></div></div>';
+  }).join('');
+  fb.innerHTML='<div class="assessment-result"><b>Résultat compréhension : '+score+' / '+t.qs.length+'</b><p class="mut">Voici la correction détaillée de chaque question.</p></div>'+cards+'<p class="mut" style="margin-top:10px">Ce score mesure la compréhension écrite. Corrige aussi l’analyse et la rédaction plus bas.</p>';
+  t.qs.forEach(function(q,j){
+    document.querySelectorAll('input[name="aq'+j+'"]').forEach(function(inp){
+      var lab=inp.closest('label');if(!lab)return;
+      lab.classList.remove('opt-ok','opt-ko');
+      if(inp.value===q[1])lab.classList.add('opt-ok');
+      else if(inp.checked&&inp.value!==q[1])lab.classList.add('opt-ko');
+    });
+  });
 }
 
-function bindDiagnostic(){var ta=document.getElementById('diagnosticDraft');if(ta)ta.oninput=function(){store.drafts.diagnostic=ta.value;save();document.getElementById('diagnosticCount').textContent=words(ta.value)+' mots'};document.querySelectorAll('[data-diagnostic-rubric]').forEach(function(el){el.onchange=function(){store.rubrics.diagnostic=store.rubrics.diagnostic||[];store.rubrics.diagnostic[+el.dataset.diagnosticRubric]=el.checked;save()}});document.querySelectorAll('input[name^="d"]').forEach(function(el){el.onchange=function(){store.answers.diagnostic=store.answers.diagnostic||{};store.answers.diagnostic[el.name]=el.value;save()}});var b=document.getElementById('submitDiagnostic');if(b)b.onclick=function(){var score=0,total=0,missing=0,a={};tests.slice(0,3).forEach(function(t,i){t.qs.slice(0,3).forEach(function(q,j){var id='d'+i+'-'+j,el=document.querySelector('input[name="'+id+'"]:checked');total++;if(!el)missing++;else a[id]=el.value;if(a[id]===q[1])score++})});if(missing){document.getElementById('diagnosticResult').innerHTML='<p class="read-warning">Réponds aux '+missing+' question(s) restante(s) avant de valider.</p>';return}store.answers.diagnostic=a;var n=words(ta?ta.value:'');if(n<100){document.getElementById('diagnosticResult').innerHTML='<p class="read-warning">Ajoute ta production écrite (au moins 100 mots) avant de terminer le diagnostic.</p>';return}store.results.diagnostic=score;save();var level=score>=8?'B1–B2 · Intermédiaire avancé':score>=5?'A2–B1 · Élémentaire avancé':'A1–A2 · Débutant / élémentaire';var cards='';tests.slice(0,3).forEach(function(t,i){t.qs.slice(0,3).forEach(function(q,j){var id='d'+i+'-'+j;var user=a[id];var ok=user===q[1];var explain=q[3]||'Appuie ta réponse sur le texte.';cards+='<div class="correction-card '+(ok?'is-ok':'is-ko')+'"><div class="correction-status">'+(ok?'✓ Correct':'✗ À revoir')+' · '+esc(t.title)+' · Q'+(j+1)+'</div><p class="correction-q"><b>'+esc(q[0])+'</b></p><p><span class="mut">Ta réponse :</span> '+esc(user||'—')+'</p><p><span class="mut">Bonne réponse :</span> <b>'+esc(q[1])+'</b></p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(explain)+'</p><p class="mut">Réponse modèle : « '+esc(q[1])+' ».</p></div></div>'})});
-document.getElementById('diagnosticResult').innerHTML='<div class="assessment-result"><span class="eyebrow">RÉSULTAT INDICATIF</span><div class="grade">'+score+' / '+total+'</div><h3>Niveau estimé : '+level+'</h3><p>Correction de chaque question de compréhension :</p></div>'+cards+'<div class="correction-card"><div class="correction-status">Production écrite</div><div class="correction-example"><b>Exemple de correction (méthode)</b><p>Introduction claire, 2 arguments avec exemples, conclusion. Objectif 100–150 mots. Vérifie les temps et la cohérence.</p></div></div><p class="mut">Pour confirmer ton niveau, passe aussi les tests de grammaire, vocabulaire et écoute.</p><a class="btn p full" href="#/tests">Voir les autres évaluations</a>';b.disabled=true}}
+function doCheckAssessment(){
+  var id=currentAssessmentId();if(!id||id==='diagnostic')return;
+  var t=tests.filter(function(x){return x.id===id})[0];if(!t)return;
+  var score=0,missing=0,a=normAns(store.answers[id]||{});
+  t.qs.forEach(function(q,j){
+    var el=document.querySelector('input[name="aq'+j+'"]:checked');
+    if(!el)missing++;
+    else a[j]=el.value;
+    if(a[j]===q[1])score++;
+  });
+  var fb=document.getElementById('assessmentFeedback');
+  if(missing){
+    if(fb)fb.innerHTML='<p class="read-warning">Réponds aux '+missing+' question(s) restante(s) avant de corriger.</p>';
+    return;
+  }
+  store.answers[id]=a;
+  store.results[id]=score;
+  save();
+  renderComprehensionFeedback(t,score,a);
+  var btn=document.getElementById('checkAssessment');
+  if(btn)btn.textContent='Revoir / recalculer la correction';
+}
+
+function doFinishAssessment(){
+  var id=currentAssessmentId();if(!id||id==='diagnostic')return;
+  var t=tests.filter(function(x){return x.id===id})[0];if(!t)return;
+  var ta=document.getElementById('assessmentDraft');
+  var n=words(ta?ta.value:'');
+  var out=document.getElementById('finishAssessmentFeedback');
+  if(n<t.min){
+    if(out)out.innerHTML='<p class="read-warning">Ton texte contient '+n+' mots. Vise au moins '+t.min+' mots avant d’enregistrer le bilan.</p>';
+    return;
+  }
+  store.drafts[id]=ta?ta.value:store.drafts[id]||'';
+  var checks=(store.rubrics[id]||[]).filter(Boolean).length;
+  var comp=store.results[id];
+  save();
+  var html='<div class="assessment-result"><b>Bilan enregistré</b><p>Production écrite : <b>'+n+' mots</b> (objectif '+t.min+'–'+t.max+'). Autoévaluation : <b>'+checks+' / 5</b>.</p>'+(comp!=null?'<p>Compréhension : <b>'+comp+' / '+t.qs.length+'</b>.</p>':'<p class="mut">Corrige aussi la compréhension plus haut.</p>')+'</div>';
+  html+='<div class="section-heading"><h2>Correction — Analyse</h2></div>';
+  (t.analysis||[]).forEach(function(q,j){
+    var user=(store.analysis[id]||{})[j]||(store.analysis[id]||{})[String(j)]||'';
+    var model=(t.analysisModels&&t.analysisModels[j])||'Développe ta réponse avec une idée claire, une justification tirée du texte et une phrase de conclusion.';
+    html+='<div class="correction-card"><div class="correction-status">Question d’analyse '+(j+1)+'</div><p class="correction-q"><b>'+esc(q)+'</b></p><p><span class="mut">Ta réponse :</span> '+(user?esc(user):'<i class="mut">Non rédigée</i>')+'</p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(model)+'</p></div></div>';
+  });
+  html+='<div class="section-heading"><h2>Correction — Production écrite</h2></div>';
+  html+='<div class="correction-card"><div class="correction-status">Sujet d’expression écrite</div><p class="correction-q"><b>'+esc(t.task)+'</b></p><p><span class="mut">Ton texte :</span> '+n+' mots enregistrés</p><div class="correction-example"><b>Exemple de correction (modèle de réponse)</b><p style="white-space:pre-line">'+esc(t.writingModel||'Structure conseillée : introduction, 2 idées avec exemples, conclusion. Vérifie les temps et le nombre de mots.')+'</p><p class="mut">Ne copie pas le modèle : compare la structure et la clarté avec ta rédaction.</p></div></div>';
+  html+='<p class="mut">Les exemples aident à comprendre le niveau attendu. Une correction par un enseignant reste utile pour la grammaire fine.</p><a class="btn full" href="#/assessment">Retour au catalogue</a>';
+  if(out)out.innerHTML=html;
+  var finish=document.getElementById('finishAssessment');
+  if(finish){finish.textContent='Travail enregistré ✓';finish.disabled=true;}
+}
+
+function doSubmitDiagnostic(){
+  var ta=document.getElementById('diagnosticDraft');
+  var score=0,total=0,missing=0,a={};
+  tests.slice(0,3).forEach(function(t,i){
+    t.qs.slice(0,3).forEach(function(q,j){
+      var id='d'+i+'-'+j;
+      var el=document.querySelector('input[name="'+id+'"]:checked');
+      total++;
+      if(!el)missing++;
+      else a[id]=el.value;
+      if(a[id]===q[1])score++;
+    });
+  });
+  var box=document.getElementById('diagnosticResult');
+  if(missing){
+    if(box)box.innerHTML='<p class="read-warning">Réponds aux '+missing+' question(s) restante(s) avant de valider.</p>';
+    return;
+  }
+  store.answers.diagnostic=a;
+  var n=words(ta?ta.value:'');
+  if(n<100){
+    if(box)box.innerHTML='<p class="read-warning">Ajoute ta production écrite (au moins 100 mots) avant de terminer le diagnostic.</p>';
+    return;
+  }
+  store.drafts.diagnostic=ta?ta.value:store.drafts.diagnostic||'';
+  store.results.diagnostic=score;
+  save();
+  var level=score>=8?'B1–B2 · Intermédiaire avancé':score>=5?'A2–B1 · Élémentaire avancé':'A1–A2 · Débutant / élémentaire';
+  var cards='';
+  tests.slice(0,3).forEach(function(t,i){
+    t.qs.slice(0,3).forEach(function(q,j){
+      var id='d'+i+'-'+j;var user=a[id];var ok=user===q[1];var explain=q[3]||'Appuie ta réponse sur le texte.';
+      cards+='<div class="correction-card '+(ok?'is-ok':'is-ko')+'"><div class="correction-status">'+(ok?'✓ Correct':'✗ À revoir')+' · '+esc(t.title)+' · Q'+(j+1)+'</div><p class="correction-q"><b>'+esc(q[0])+'</b></p><p><span class="mut">Ta réponse :</span> '+esc(user||'—')+'</p><p><span class="mut">Bonne réponse :</span> <b>'+esc(q[1])+'</b></p><div class="correction-example"><b>Exemple de correction</b><p>'+esc(explain)+'</p><p class="mut">Réponse modèle : « '+esc(q[1])+' ».</p></div></div>';
+    });
+  });
+  if(box)box.innerHTML='<div class="assessment-result"><span class="eyebrow">RÉSULTAT INDICATIF</span><div class="grade">'+score+' / '+total+'</div><h3>Niveau estimé : '+level+'</h3><p>Correction de chaque question de compréhension :</p></div>'+cards+'<div class="correction-card"><div class="correction-status">Production écrite</div><div class="correction-example"><b>Exemple de correction (méthode)</b><p>Introduction claire, 2 arguments avec exemples, conclusion. Objectif 100–150 mots.</p></div></div><p class="mut">Pour confirmer ton niveau, passe aussi les tests de grammaire, vocabulaire et écoute.</p><a class="btn p full" href="#/tests">Voir les autres évaluations</a>';
+  var b=document.getElementById('submitDiagnostic');
+  if(b)b.disabled=true;
+}
+
+function restoreAssessmentUi(){
+  var id=currentAssessmentId();if(!id)return;
+  if(id==='diagnostic')return;
+  var t=tests.filter(function(x){return x.id===id})[0];if(!t)return;
+  if(store.results[id]!=null&&store.answers[id]){
+    renderComprehensionFeedback(t,store.results[id],normAns(store.answers[id]));
+    var check=document.getElementById('checkAssessment');
+    if(check)check.textContent='Revoir / recalculer la correction';
+  }
+}
+
+/* Un seul écouteur global : survit aux re-renders du routeur */
+if(!window.__pkAssessmentDelegated){
+  window.__pkAssessmentDelegated=true;
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t)return;
+    var btn=t.id?t:t.closest&&t.closest('button, a, label, input');
+    var id=(t.id||(btn&&btn.id)||'');
+    if(id==='checkAssessment'||(btn&&btn.id==='checkAssessment')){
+      e.preventDefault();
+      doCheckAssessment();
+      return;
+    }
+    if(id==='finishAssessment'||(btn&&btn.id==='finishAssessment')){
+      e.preventDefault();
+      doFinishAssessment();
+      return;
+    }
+    if(id==='submitDiagnostic'||(btn&&btn.id==='submitDiagnostic')){
+      e.preventDefault();
+      doSubmitDiagnostic();
+      return;
+    }
+  },false);
+
+  document.addEventListener('input',function(e){
+    var el=e.target;if(!el)return;
+    var aid=currentAssessmentId();
+    if(el.id==='assessmentDraft'&&aid&&aid!=='diagnostic'){
+      store.drafts[aid]=el.value;save();
+      var c=document.getElementById('assessmentCount');if(c)c.textContent=words(el.value)+' mots';
+      var m=document.getElementById('draftAutoMsg');if(m){m.textContent='Brouillon enregistré ✓';m.style.color='var(--ok,#16834a)';}
+      return;
+    }
+    if(el.id==='diagnosticDraft'){
+      store.drafts.diagnostic=el.value;save();
+      var c2=document.getElementById('diagnosticCount');if(c2)c2.textContent=words(el.value)+' mots';
+      return;
+    }
+    if(el.getAttribute&&el.getAttribute('data-assessment-analysis')!=null&&aid&&aid!=='diagnostic'){
+      store.analysis[aid]=store.analysis[aid]||{};
+      store.analysis[aid][el.getAttribute('data-assessment-analysis')]=el.value;save();
+      var m2=document.getElementById('analysisSaveMsg');if(m2){m2.textContent='Réponses d’analyse enregistrées ✓';m2.style.color='var(--ok,#16834a)';}
+    }
+  },false);
+
+  document.addEventListener('change',function(e){
+    var el=e.target;if(!el)return;
+    var aid=currentAssessmentId();
+    if(el.name&&el.name.indexOf('aq')===0&&aid&&aid!=='diagnostic'){
+      store.answers[aid]=store.answers[aid]||{};
+      store.answers[aid][+el.name.replace('aq','')]=el.value;save();
+      return;
+    }
+    if(el.name&&el.name.charAt(0)==='d'&&aid==='diagnostic'){
+      store.answers.diagnostic=store.answers.diagnostic||{};
+      store.answers.diagnostic[el.name]=el.value;save();
+      return;
+    }
+    if(el.getAttribute&&el.getAttribute('data-assessment-rubric')!=null&&aid&&aid!=='diagnostic'){
+      store.rubrics[aid]=store.rubrics[aid]||[];
+      store.rubrics[aid][+el.getAttribute('data-assessment-rubric')]=el.checked;save();
+      return;
+    }
+    if(el.getAttribute&&el.getAttribute('data-diagnostic-rubric')!=null){
+      store.rubrics.diagnostic=store.rubrics.diagnostic||[];
+      store.rubrics.diagnostic[+el.getAttribute('data-diagnostic-rubric')]=el.checked;save();
+    }
+  },false);
+}
+
+function bindPage(){
+  /* Compat : restaure l’UI après rendu du routeur */
+  setTimeout(restoreAssessmentUi,0);
+  setTimeout(restoreAssessmentUi,60);
+}
+
+window.addEventListener('hashchange',function(){
+  var p=(location.hash||'').replace(/^#\/?/,'').split('/');
+  if(p[0]==='assessment')bindPage();
+},false);
+
+var appEl=document.getElementById('app')||(P&&P.app);
+if(appEl){
+  var obs=new MutationObserver(function(){
+    if((location.hash||'').indexOf('assessment')>=0)bindPage();
+  });
+  obs.observe(appEl,{childList:true});
+}
+if((location.hash||'').indexOf('assessment')>=0)bindPage();
 
 
 /* Register real routes so the main router does not fall back to home */
@@ -93,14 +280,4 @@ R.examens=function(){
     '<a class="btn full" href="#/assessment/diagnostic">Évaluer mon niveau</a></section>';
 };
 
-window.addEventListener('hashchange',function(){
-  var p=(location.hash||'').replace(/^#\/?/,'').split('/');
-  if(p[0]==='assessment'){setTimeout(bindPage,0);setTimeout(bindPage,50);}
-},false);
-
-// Also re-bind after main router paints the HTML
-var _obs=new MutationObserver(function(){if((location.hash||'').indexOf('#/assessment')===0)setTimeout(bindPage,0)});
-if(app)_obs.observe(app,{childList:true});
-
-if((location.hash||'').indexOf('#/assessment')===0){setTimeout(bindPage,0);setTimeout(bindPage,50);}
 })();

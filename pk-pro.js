@@ -343,4 +343,51 @@ window.addEventListener('hashchange',function(){},false);
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace(/^#\/?/,'').split('/'),k=h[0],html=null;if(k==='settings')html=R.settings();else if(k==='exo-pro')html=R.exoPro(h[1]||'');else if(k==='read-pro')html=R.readPro(h[1]||0);else if(k==='write-pro')html=R.writePro(h[1]||0);if(html!==null){app.innerHTML=html;window.scrollTo(0,0);if(k==='settings')bindSettings();if(k==='write-pro')bindWriting()}},true);
 // Handle direct deep links on first load, including a route opened from a bookmark.
 var hash=(location.hash||'').replace(/^#\/?/,'').split('/');if(['settings','exo-pro','read-pro','write-pro'].indexOf(hash[0])>=0){var html=hash[0]==='settings'?R.settings():hash[0]==='exo-pro'?R.exoPro(hash[1]||''):hash[0]==='read-pro'?R.readPro(hash[1]||0):R.writePro(hash[1]||0);app.innerHTML=html;if(hash[0]==='settings')bindSettings();if(hash[0]==='write-pro')bindWriting()}else{window.dispatchEvent(new HashChangeEvent('hashchange'))}
+
+if(!window.__pkWriteDelegated){
+  window.__pkWriteDelegated=true;
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t)return;
+    var id=t.id||(t.closest&&t.closest('button')&&t.closest('button').id)||'';
+    if(id==='saveDraft'){
+      e.preventDefault();
+      var ta=document.getElementById('draft');if(!ta)return;
+      var i=+(location.hash.replace(/^#\/?/,'').split('/')[1]||0);
+      // hash is write-pro/0 -> parts ['write-pro','0']
+      var parts=(location.hash||'').replace(/^#\/?/,'').split('/');
+      i=+(parts[1]||0);
+      var key='pk-writing-'+i;
+      try{localStorage.setItem(key,ta.value);var m=document.getElementById('draftMsg');if(m){m.textContent='Brouillon enregistré sur cet appareil ✓';m.style.color='var(--ok,#16834a)'}}catch(_){var m2=document.getElementById('draftMsg');if(m2)m2.textContent='Impossible d’enregistrer ce brouillon.'}
+      return;
+    }
+    if(id==='writingBilan'){
+      e.preventDefault();
+      var ta=document.getElementById('draft');if(!ta)return;
+      var parts=(location.hash||'').replace(/^#\/?/,'').split('/');
+      var i=+(parts[1]||0);
+      var key='pk-writing-'+i,rubKey='pk-writing-rubric-'+i;
+      try{localStorage.setItem(key,ta.value)}catch(_){}
+      var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+      var checks=document.querySelectorAll('.rubric-check');
+      var r=[].filter.call(checks,function(x){return x.checked}).length;
+      try{localStorage.setItem(rubKey,JSON.stringify([].map.call(checks,function(x){return !!x.checked})))}catch(_){}
+      var box=document.getElementById('writingBilanResult');
+      if(!box)return;
+      if(n<40){box.innerHTML='<p class="read-warning">Rédige au moins une quarantaine de mots pour un bilan utile (actuellement '+n+').</p>';return}
+      box.innerHTML='<div class="assessment-result"><b>Travail enregistré</b><p>Production : <b>'+n+' mots</b>.</p><p>Autoévaluation : <b>'+r+' / '+checks.length+'</b> critères cochés.</p><p class="mut">Ouvre « Voir un exemple de réponse » pour comparer la structure.</p></div>';
+      var b=document.getElementById('writingBilan');if(b)b.textContent='Bilan enregistré ✓';
+    }
+  },false);
+  document.addEventListener('input',function(e){
+    if(!e.target||e.target.id!=='draft')return;
+    if((location.hash||'').indexOf('write-pro')<0)return;
+    var parts=(location.hash||'').replace(/^#\/?/,'').split('/');
+    var i=+(parts[1]||0);
+    try{localStorage.setItem('pk-writing-'+i,e.target.value)}catch(_){}
+    var n=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0;
+    var el=document.getElementById('wordCount');if(el)el.textContent=n+' mot'+(n>1?'s':'');
+    var m=document.getElementById('draftMsg');if(m){m.textContent='Brouillon enregistré automatiquement ✓';m.style.color='var(--ok,#16834a)';}
+  },false);
+}
+
 })();
