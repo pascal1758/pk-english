@@ -1,0 +1,48 @@
+PK English V20 — Pack Examens (compréhension & production)
+==========================================================
+
+Problème corrigé
+- Dans les épreuves de compréhension et de production (Pack Examens /
+  Reading & Writing), les réponses ne s’enregistraient pas correctement
+  et la correction détaillée n’apparaissait pas (explication manquante).
+
+Ce qui change
+1. Compréhension écrite (épreuves #/assessment/…)
+   - Les choix sont sauvegardés automatiquement sur l’appareil.
+   - Le bouton « Corriger la compréhension » calcule le score,
+     affiche bonne / mauvaise réponse, la réponse attendue et
+     l’explication pédagogique.
+   - Au retour sur une épreuve déjà faite, le dernier score et la
+     correction sont rechargés.
+
+2. Analyse & production écrite
+   - Brouillon et réponses d’analyse enregistrés automatiquement.
+   - Bouton « Enregistrer mon travail et voir le bilan » : nombre de
+     mots, critères d’autoévaluation, score de compréhension lié.
+
+3. Sujets d’expression écrite du Pack (#/write-pro/…)
+   - Sauvegarde automatique du brouillon.
+   - Grille d’autoévaluation mémorisée.
+   - Bouton « Enregistrer et voir mon bilan ».
+
+4. Compréhension du pack premium (#/lire/…)
+   - Les explications de correction sont transmises au moteur de quiz
+     quand elles existent dans les données.
+
+Limite pédagogique
+- La rédaction n’est pas notée par une IA : grille d’autoévaluation +
+  exemple de réponse. Une correction humaine reste recommandée.
+
+Déploiement
+- Remplacer les fichiers du site par ce dossier, puis redéployer.
+- Demander aux utilisateurs de recharger l’application une ou deux fois.
+
+V20b — Exemple de correction pour chaque question
+=================================================
+Après validation d’un exercice de compréhension / épreuve :
+- chaque question affiche : ta réponse, la bonne réponse, et un
+  « Exemple de correction » (justification + réponse modèle) ;
+- l’analyse et la production écrite montrent aussi un exemple de
+  correction / modèle de réponse après enregistrement du bilan ;
+- même principe sur le diagnostic et le parcours Reading & Writing.
+
